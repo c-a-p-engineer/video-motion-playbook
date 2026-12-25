@@ -1,5 +1,5 @@
 'use strict';
-const cats={TR:['切り替え','#e8b0b8'],CAM:['画角・カメラ','#97d8ee'],TEXT:['文字演出','#f4cc87'],FX:['視覚効果','#a6edc7'],SND:['音ハメ・音','#d1baf8']};
+const cats={TR:['切り替え','#e8b0b8'],CAM:['画角・カメラ','#97d8ee'],TEXT:['文字演出','#f4cc87'],FX:['視覚効果','#a6edc7'],SND:['音ハメ・音','#d1baf8'],COL:['配色・光','#ffd79c'],TIM:['テンポ・間','#a7e1d4'],DOC:['画面・図解','#acc7fa']};
 const audible=new Set(['TR-01','TR-06','SND-01','SND-02','SND-03','SND-04','SND-05']);
 const rows=[
  ['TR-01','ビートカット','一拍で場面を切り替える。話題や結論が変わる場面に。','強調したい拍で画を切り、打音を使うなら音の頭も同時に。説明の途中を切らない。'],
@@ -28,9 +28,26 @@ const rows=[
  ['SND-03','BGMの音抜き','直前だけ音を引いて、見せ場を際立たせる。','発話を邪魔しない音量を保ち、要点前で短く曲を抜く。着地直後から自然に戻す。'],
  ['SND-04','Lカット','場面が変わっても、前の場面の雨音が少し残る。','画を先に切り替え、前カットの環境音を約0.6秒で落とす。新しい話し声に音を重ねない。'],
  ['SND-05','SEを絞る','全部に音を付けた版と、完了の一拍だけを比べる。','操作音が説明をマスクするなら削る。意味が変わる完了の瞬間だけ短く鳴らす。'],
+ ['COL-01','明暗で主役へ視線を誘導','画面の中で、最初に見てほしいものだけを明るく。','主役の明るさを先に変え、背景や脇役は比較に必要な分だけ残す。'], 
+ ['COL-02','温冷で場面を分ける','場面の切り替わりを、暖色から寒色への違いで見せる。','場面ごとに暖色と寒色を使い、両方で文字が読める明るさを確保する。'], 
+ ['COL-03','文字と背景のコントラスト','字幕が背景に溶けるなら、まず明るさの差を付ける。','背景が明るい部分を通っても読めるよう、文字の背後に暗い帯を敷くか文字色を切り替える。'],
+ ['TIM-01','答えの前にひと呼吸','問いを出したら、答えを出すまで短く待つ。','問いを読める時間を取り、答えを出す前に短い間を作る。間を埋めるためだけの動きは足さない。'],
+ ['TIM-02','図解を読ませてから切る','矢印やラベルが出そろった瞬間に画面を消さない。','図が完成してから、要点を一度追える長さで止める。図が複雑なほど保持時間を長くする。'],
+ ['TIM-03','要約は速く、結論はゆっくり','いくつかの要点を短く見せ、最後の一言だけ止めて読ませる。','前半は短いカットで情報をまとめる。結論は画を動かさず、読める長さで保持する。'],
+ ['DOC-01','図解を一工程ずつ出す','手順の数だけ、見る順番を画で案内する。','説明に合わせて一工程ずつ表示し、前の工程は残す。最後に全体がつながった状態を見せる。'],
+ ['DOC-02','比較の基準をそろえる','同じ数字は同じ位置、同じ長さにして比べる。','目盛りの始点と上限、表示位置を揃える。比較する文字や数字を同時に読めるサイズにする。'],
+ ['DOC-03','操作箇所へ寄って見せる','小さなボタンを探させず、使う場所だけ寄って示す。','まず操作する画面全体を見せ、次に対象へ寄って枠や矢印を出す。ボタンを隠す装飾は入れない。']
 ];
+const groups={
+ TR:{'形と画でつなぐ':['TR-02','TR-03','TR-04','TR-05'],'拍と音でつなぐ':['TR-01','TR-06']},
+ CAM:{'距離を変える':['CAM-01','CAM-02'],'角度を変える':['CAM-03']},
+ TEXT:{'出し方と動き':['TEXT-01','TEXT-02','TEXT-05'],'読ませ方と強調':['TEXT-03','TEXT-04','TEXT-06']},
+ FX:{'要点に注目':['FX-01','FX-02','FX-06'],'流れと比較':['FX-03','FX-04','FX-05']},
+ SND:{'音と画をつなぐ':['SND-01','SND-04'],'音量と効果音':['SND-02','SND-03','SND-05']}
+};
+const groupFor=Object.fromEntries(Object.values(groups).flatMap(g=>Object.entries(g).flatMap(([name,ids])=>ids.map(id=>[id,name]))));
 const el=s=>document.querySelector(s), cards=el('#cards'), filters=el('#filters'), selection=new Set();
-let cat='', activeVideo=null;
+let cat='', sub='', activeVideo=null;
 try{for(const id of JSON.parse(localStorage.getItem('motion-picks-v1')||'[]'))if(rows.some(r=>r[0]===id))selection.add(id)}catch{}
 function sync(){
  const picks=rows.filter(r=>selection.has(r[0]));
@@ -59,18 +76,29 @@ function update(animate=true){
  const items=[...cards.children], before=new Map(items.filter(x=>!x.hidden).map(x=>[x,x.getBoundingClientRect()]));
  const q=el('#query').value.trim().toLowerCase();
  let count=0;
- for(const x of items){const show=(!cat||x.dataset.cat===cat)&&(!q||x.dataset.search.includes(q));if(!show&&activeVideo===x.querySelector('video'))activeVideo.pause();x.hidden=!show;if(show)count++}
+ for(const x of items){const show=(!cat||x.dataset.cat===cat)&&(!sub||x.dataset.group===sub)&&(!q||x.dataset.search.includes(q));if(!show&&activeVideo===x.querySelector('video'))activeVideo.pause();x.hidden=!show;if(show)count++}
  el('#empty').hidden=!!count;el('#count').textContent=count+'件の見本';
  for(const b of filters.children)b.setAttribute('aria-pressed',b.dataset.cat===cat);
+ for(const b of el('#subfilters').children)b.setAttribute('aria-pressed',b.dataset.group===sub);
  if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  for(const x of items.filter(x=>!x.hidden)){
   x.getAnimations().forEach(a=>a.cancel());const b=before.get(x),a=x.getBoundingClientRect();const dx=b?b.left-a.left:0,dy=b?b.top-a.top:8;
   x.animate([{transform:'translate('+dx+'px,'+dy+'px)',opacity:b?1:.25},{transform:'translate(0,0)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.3,1)'});
  }
 }
-for(const c of ['',...Object.keys(cats)]){const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'すべて';if(c)b.style.setProperty('--accent',cats[c][1]);b.onclick=()=>{cat=c;update()};filters.append(b)}
+function renderSubfilters(){
+ const nav=el('#subfilters');nav.replaceChildren();
+ const count=rows.filter(x=>x[0].startsWith(cat+'-')).length, pairs=Object.entries(groups[cat]||{});
+ nav.hidden=count<6||pairs.length<2;
+ if(nav.hidden)return;
+ nav.style.setProperty('--accent',cats[cat][1]);
+ for(const [name,ids] of [['',null],...pairs]){
+  const b=document.createElement('button');b.type='button';b.dataset.group=name;b.textContent=name?name+' '+ids.length:'このカテゴリすべて '+count;b.onclick=()=>{sub=name;update()};nav.append(b);
+ }
+}
+for(const c of ['',...Object.keys(cats)]){const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'すべて';if(c)b.style.setProperty('--accent',cats[c][1]);b.onclick=()=>{cat=c;sub='';renderSubfilters();update()};filters.append(b)}
 for(const [id,name,summary,how] of rows){
- const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.cat=c;x.dataset.search=[id,name,summary,how,cats[c][0]].join(' ').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
+ const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.cat=c;x.dataset.group=groupFor[id]||'';x.dataset.search=[id,name,summary,how,cats[c][0],x.dataset.group].join(' ').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
  x.innerHTML='<video class="preview" controls playsinline preload="none" aria-label="'+name+'の見本"></video><div class="body"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span><span>'+id+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div><h2>'+name+'</h2><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
  const v=x.querySelector('video');v.src='./'+id+'.mp4';v.poster='./'+id+'.jpg';
  v.addEventListener('play',()=>{if(activeVideo&&activeVideo!==v)activeVideo.pause();activeVideo=v});
@@ -81,4 +109,4 @@ el('#query').addEventListener('input',()=>update());
 el('#open').onclick=openChecklist;
 el('#clear').onclick=()=>{selection.clear();sync();el('#picked input')?.focus()};
 el('#copy').onclick=async()=>{const o=el('#output');try{await navigator.clipboard.writeText(o.value);el('#msg').textContent='コピーしました'}catch{o.focus();o.select();if(document.execCommand('copy'))el('#msg').textContent='コピーしました';else el('#msg').textContent='選択した文をコピーしてください'}};
-sync();update(false);
+sync();renderSubfilters();update(false);
