@@ -5,3 +5,5 @@
 #subfilters:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;padding:8px 0 2px;border-top:1px solid var(--edge)}#subfilters button{min-height:43px;background:transparent;border-color:var(--edge);font-size:12px}#subfilters button[aria-pressed=true]{background:#253332;border-color:var(--accent);color:var(--accent)}
 
 .cardhead{padding:9px 13px 8px}.cardhead h2{font-size:16px;line-height:1.35;margin:5px 0 0;min-height:2.7em;letter-spacing:-.015em}.cardhead .tagrow{gap:9px}.card .body{padding-top:9px}@media(max-width:510px){.cardhead h2{min-height:0}}
+
+.term-en{margin-top:.25rem;font-size:.77rem;color:var(--muted,#aaa);overflow-wrap:anywhere}

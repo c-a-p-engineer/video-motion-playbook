@@ -32,3 +32,9 @@
 - [Adobe After Effects: テキストのアニメーション](https://helpx.adobe.com/after-effects/using/animating-text.html)
 
 - [Adobe Premiere：JカットとLカット](https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/perform-j-cuts-and-l-cuts.html)
+
+## 用語の見方
+- 見出しに一般的な用語、次の行に英語名、本文に使い方を載せます。業界で統一された別名がないものには無理に英語名を振りません。
+- **ショットサイズ**（どこまで写すか）、**撮影アングル**（どこから見るか）、**カメラワーク**（どう動くか）は別です。このサイトの「画角」は画面に入る範囲を指す日常的な呼び方で、レンズの画角（度数）とは区別します。
+- **明度コントラスト**は明るさの差による見え方の対比です。**スポットライト・エフェクト**は周囲を暗くする方法の一つであり、対比そのものの別名ではありません。
+- 用語参考：[Adobe：ショットサイズ・撮影アングル](https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles.html)、[Adobe：Premiere のトランジション](https://helpx.adobe.com/premiere/desktop/add-video-effects/effects-and-transitions-library/list-of-video-transitions.html)。
