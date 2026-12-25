@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111719"><meta name="description" content="音ハメ、画角、トランジションを見比べて選ぶ、動画演出の見本帳。">
-<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css">
-<script defer src="app.js?v=20261226-2"></script>
+<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css?v=20261226-checklist">
+<script defer src="app.js?v=20261226-checklist"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a href="./" class="brand"><i>▶</i> 動画演出の見本帳</a><a class="repo" href="https://github.com/c-a-p-engineer/video-motion-playbook">GitHub ↗</a></div></header>
@@ -15,6 +15,6 @@
   <div id="cards" class="cards"></div><p id="empty" hidden>一致する見本がありません。</p></section>
 </main>
 <aside class="dock"><div class="wrap dockline"><div><b id="pickcount">0件選択</b><small id="picknames">使いたい演出をカードで選択</small></div><button id="open" class="primary" disabled>プロンプトを見る →</button></div></aside>
-<dialog id="sheet"><form method="dialog" class="sheethead"><h2>制作プロンプト</h2><button aria-label="閉じる">×</button></form><label for="subject">動画のテーマ（任意）</label><input id="subject" placeholder="例：決済後もカード情報が残った話"><label for="output">生成されたプロンプト</label><textarea id="output" spellcheck="false" rows="12" readonly></textarea><div class="sheetfoot"><button id="clear" type="button">選択を解除</button><span id="msg" role="status"></span><button id="copy" type="button" class="primary">コピー</button></div></dialog>
+<dialog id="sheet" aria-labelledby="sheet-title"><form method="dialog" class="sheethead"><h2 id="sheet-title">制作プロンプト</h2><button aria-label="閉じる">×</button></form><fieldset class="picklist"><legend>選んだ演出</legend><div id="picked"></div></fieldset><label for="output">生成されたプロンプト</label><textarea id="output" spellcheck="false" rows="7" readonly></textarea><div class="sheetfoot"><button id="clear" type="button">すべて外す</button><span id="msg" role="status"></span><button id="copy" type="button" class="primary">コピー</button></div></dialog>
 <noscript>見本の表示にはJavaScriptを有効にしてください。</noscript>
 </body></html>
