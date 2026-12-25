@@ -16,8 +16,9 @@
 | 画面・図解 | 手順や比較の基準が見て分かるか |
 | 質感 | 同じ形・光でも素材の違いが見えるか |
 | ワイヤーフレーム | 面・輪郭・奥側の線を見分けられるか |
+| 人物演技 | ピクトくんの動き・接点・間で何が伝わるか |
 
-見本が6本以上あり、小区分が2つあるカテゴリだけ小分けを表示します。最初の画面はこれまでどおり全件のカード一覧です。各カテゴリは単独で比べられる最小サンプルから登録します。
+見本が6本以上あり、小区分が2つあるカテゴリだけ小分けを表示します。最初の画面は全件のカード一覧です。カードは技法名を動画の上に表示。定着した呼び名がある場合は先に置き、ない場合は説明名を使います。各カテゴリは単独で比べられる最小サンプルから登録します。
 
 ## 動かす・追加する
 
@@ -29,3 +30,5 @@
 
 - [Adobe Premiere: トランジション](https://helpx.adobe.com/premiere-pro/using/transition-overview-applying-transitions.html)
 - [Adobe After Effects: テキストのアニメーション](https://helpx.adobe.com/after-effects/using/animating-text.html)
+
+- [Adobe Premiere：JカットとLカット](https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/perform-j-cuts-and-l-cuts.html)
