@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111719"><meta name="description" content="音ハメ、画角、トランジションを見比べて選ぶ、動画演出の見本帳。">
+<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="./" class="brand"><i>▶</i> 動画演出の見本帳</a><a class="repo" href="https://github.com/c-a-p-engineer/video-motion-playbook">GitHub ↗</a></div></header>
+<main class="wrap">
+  <section class="intro"><p class="kicker">MOTION PLAYBOOK</p><h1>見て、比べて、選ぶ。</h1><p>短い見本で演出を比較。使いたいものを選ぶと、制作に渡すプロンプトができます。</p></section>
+  <section aria-label="サンプル一覧"><div class="toolbar"><nav id="filters" aria-label="カテゴリ"></nav><label class="query"><span aria-hidden="true">⌕</span><input type="search" id="query" placeholder="演出を検索" aria-label="演出を検索"></label></div>
+  <div class="info"><p id="count" aria-live="polite"></p><p>音の見本はプレイヤーのスピーカーで再生</p></div>
+  <div id="cards" class="cards"></div><p id="empty" hidden>一致する見本がありません。</p></section>
+</main>
+<aside class="dock"><div class="wrap dockline"><div><b id="pickcount">0件選択</b><small id="picknames">使いたい演出をカードで選択</small></div><button id="open" class="primary" disabled>プロンプトを見る →</button></div></aside>
+<dialog id="sheet"><form method="dialog" class="sheethead"><h2>制作プロンプト</h2><button aria-label="閉じる">×</button></form><label for="subject">動画のテーマ（任意）</label><input id="subject" placeholder="例：決済後もカード情報が残った話"><label for="output">生成されたプロンプト</label><textarea id="output" spellcheck="false" rows="12" readonly></textarea><div class="sheetfoot"><button id="clear" type="button">選択を解除</button><span id="msg" role="status"></span><button id="copy" type="button" class="primary">コピー</button></div></dialog>
+<noscript>見本の表示にはJavaScriptを有効にしてください。</noscript>
+</body></html>

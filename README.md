@@ -1,2 +1,26 @@
-# video-motion-playbook
-動画演出の見本帳。トランジション・画角・字幕・音を比較して制作プロンプトを組み立てる。
+# 動画演出の見本帳
+
+同じ素材の「演出なし／あり」を比べ、選んだ演出を制作プロンプトに変換する見本帳です。技法名を暗記するより、見て気持ちよい動きを選べることを優先します。
+
+## カテゴリ
+
+| カテゴリ | 見るポイント |
+|---|---|
+| 切り替え | 話の区切りや工程が伝わるか |
+| 画角・カメラ | どこを見るべきか迷わないか |
+| 文字演出 | 読める速度か。強調する語だけが目立つか |
+| 視覚効果 | 動きが意味を説明しているか |
+| 音ハメ・音 | 画の着地と打音が揃い、音声が聞き取れるか |
+
+候補：構図・視線誘導、色と照明、テンポ・間、図解・データ、キャラクター演技、OP/ED。各カテゴリは単独で比べられる最小サンプルから登録します。
+
+## 動かす・追加する
+
+ビルド不要です。ローカルでは `python3 -m http.server 8000` で起動して `http://localhost:8000` を開きます。GitHub Pagesに出すときは [GitHub公式手順](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) に従い既定ブランチのルートを指定します。
+
+見本を増やすには `app.js` の一覧にID・説明・制作指示を追加し、`<ID>.mp4` と同名の `.jpg` を置きます。見本はオリジナルの図形・文字・合成音で、既存の案件・公開前の動画素材は入れません。
+
+## 用語の参照
+
+- [Adobe Premiere: トランジション](https://helpx.adobe.com/premiere-pro/using/transition-overview-applying-transitions.html)
+- [Adobe After Effects: テキストのアニメーション](https://helpx.adobe.com/after-effects/using/animating-text.html)
