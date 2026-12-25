@@ -7,3 +7,5 @@
 .cardhead{padding:9px 13px 8px}.cardhead h2{font-size:16px;line-height:1.35;margin:5px 0 0;min-height:2.7em;letter-spacing:-.015em}.cardhead .tagrow{gap:9px}.card .body{padding-top:9px}@media(max-width:510px){.cardhead h2{min-height:0}}
 
 .term-en{margin-top:.25rem;font-size:.77rem;color:var(--muted,#aaa);overflow-wrap:anywhere}
+
+.info{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 12px}.info>p:last-child{margin-left:auto}#recent{min-height:44px;padding:5px 12px;border-radius:10px}#recent[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#233930}@media(max-width:480px){.info>p:last-child{margin:0 0 5px;width:100%}}

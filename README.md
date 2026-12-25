@@ -40,3 +40,7 @@
 - **ショットサイズ**（どこまで写すか）、**撮影アングル**（どこから見るか）、**カメラワーク**（どう動くか）は別です。このサイトの「画角」は画面に入る範囲を指す日常的な呼び方で、レンズの画角（度数）とは区別します。
 - **明度コントラスト**は明るさの差による見え方の対比です。**スポットライト・エフェクト**は周囲を暗くする方法の一つであり、対比そのものの別名ではありません。
 - 用語参考：[Adobe：ショットサイズ・撮影アングル](https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles.html)、[Adobe：Premiere のトランジション](https://helpx.adobe.com/premiere/desktop/add-video-effects/effects-and-transitions-library/list-of-video-transitions.html)。
+
+## 新着だけを見る
+
+公開ページの「新着」ボタンで、今回追加された見本だけに絞れます。カテゴリや用語検索とも併用できます。
