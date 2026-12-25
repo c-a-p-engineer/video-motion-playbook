@@ -1,23 +1,33 @@
 'use strict';
-const cats={TR:['切り替え','#e8b0b8'],CAM:['画角・カメラ','#97d8ee'],TEXT:['文字演出','#f4cc87'],FX:['視覚効果','#a6edc7'],SND:['音ハメ・音','#d1baf8'],PIC:['人物の動き','#b8dd9b']};
+const cats={TR:['切り替え','#e8b0b8'],CAM:['画角・カメラ','#97d8ee'],TEXT:['文字演出','#f4cc87'],FX:['視覚効果','#a6edc7'],SND:['音ハメ・音','#d1baf8']};
+const audible=new Set(['TR-01','TR-06','SND-01','SND-02','SND-03','SND-04','SND-05']);
 const rows=[
  ['TR-01','ビートカット','一拍で場面を切り替える。話題や結論が変わる場面に。','基準拍F0で即カット。音を使うなら打音の先頭もF0。説明の途中を切らない。'],
  ['TR-02','マッチカット','似た形を重ねて、別の場面へ自然につなぐ。','前後の中心と大きさを合わせ、F0で切り替え。同じ形にする意味が伝わる組に。'],
  ['TR-03','ワイプ','次の画面が横から入る。時系列や工程の移動に。','切替は約10フレーム。移動方向を揃え、字幕や警告は覆い続けない。'],
+ ['TR-04','ディゾルブ','画を重ねながら、少しずつ次へ。時間の変化を柔らかく見せる。','前後の画を短く重ねる。内容をすぐ読み取る必要がある場面や細かい文字には使わない。'],
+ ['TR-05','前景で隠して切る','画面を横切る物の裏で、気づかれにくく切り替える。','前景が画面の大半を覆ったところで次カットへ。前景の速さと方向を前後で揃える。'],
+ ['TR-06','Jカット','次の場面の音を、画に少し先行して聞かせる。','画が変わる少し前に次カットの環境音を入れる。大事な説明や固有名詞の判読を邪魔しない。'],
  ['CAM-01','寄り','大事な一か所へ視線を集める。','要点の直前から対象へゆっくり寄り、着地後は保持。文字や人物を端で切らない。'],
  ['CAM-02','引き','細部から全体へ。どこを見ていたかを明かす。','細部から約18フレームで引いて、周囲との関係を見せる。文字が読めないほど縮めない。'],
  ['CAM-03','正面から斜めへ','角度を変えて、正面では見えない奥行きを見せる。','視点を正面から斜めへ移し、対象の中心は大きく動かさない。図解の主要文字は正面固定。'],
  ['TEXT-01','キーワード着地','決めの単語だけを大きく出す。','強調語の発話アクセントに合わせて出現。着地後は等倍で止め、残りの文字は動かさない。'],
  ['TEXT-02','文節リズム','読める長さに区切って、発話に沿って出す。','文節の始まりに合わせて順番に表示。意味の切れ目で分け、最後は全文が読める長さで保持。'],
  ['TEXT-03','強調マーカー','視線を、いま読む語に導く。','F0から約8フレームで下線を伸ばす。マーカー色はその要点専用とし、段落全体は塗らない。'],
+ ['TEXT-04','意味で色を揃える','注意と確認事項を、毎回同じ意味の色で見つけられるように。','色は意味とセットで固定する。色だけに頼らずラベルも付ける。'],
+ ['TEXT-05','マスクで字幕を出す','文字自体は動かさず、見える範囲だけを広げる。','字間とベースラインを固定。見える範囲だけを動かし、最後は全文を止めて読ませる。'],
+ ['TEXT-06','一語だけ差し替える','同じ見出しの中で、変わった語を見せる。','ラベルと基準線を動かさず、比較したい一語だけ切り替える。何が変わったかを色でも補助。'],
  ['FX-01','数字スナップ','カウントしてから、決めの数字で止まる。','確定値はF0で止め、短い拡大のあと保持。概数・範囲は確定値のように演出しない。'],
  ['FX-02','スポット強調','周りを少し暗くして、見る場所を一つに。','要点の周囲だけを短く減光し、対象と字幕の読める明るさを確保。全画面フラッシュを避ける。'],
  ['FX-03','矢印で追う','ものやデータが、どこからどこに移るかを示す。','説明に合わせ起点から矢印を伸ばし、着地後にラベルを表示。矢印が読める前に切らない。'],
+ ['FX-04','同じ尺度で値段比較','長い棒が高い。数字を読む前に違いが分かる。','比較バーは原点と上限を揃える。同じ商品・容量で比べ、差額も数値で示す。'],
+ ['FX-05','重なった層を分解','順番を変えずに間隔を広げ、役割を読ませる。','表示・処理・記録などの順序を固定し、間隔だけ広げてラベルを出す。'],
+ ['FX-06','変更箇所だけを囲う','資料はそのまま、変わった一行だけ拾う。','枠は変更した行だけに付ける。囲った直後に短く何が変わったか示す。'],
  ['SND-01','音ハメ','同じ音でも、画と一致すると動きが締まる。','F0に要点が止まるフレームと打音の先頭を揃える。SEが前後にずれないか再生で確認。'],
  ['SND-02','効果音（SE）','何が起きたかを、音でも伝える。','移動は軽いスウィッシュ、確定は短い打音。全字幕や全操作に同じ音を鳴らさない。'],
  ['SND-03','BGMの音抜き','直前だけ音を引いて、見せ場を際立たせる。','発話を邪魔しない音量を保ち、要点前で短く曲を抜く。着地直後から自然に戻す。'],
- ['PIC-01','指さしで視線誘導','人物はピクトグラムだけ。指し示してから要点が光る。','指さしを先に始め、手が止まった時に要点を強調。手と文字を重ねない。'],
- ['PIC-02','全身から上半身へ','人物の形はそのまま。どこを見せるかだけ変える。','動きを読ませたい瞬間だけ上半身に寄る。手の先と頭をフレーム内に残す。']
+ ['SND-04','Lカット','場面が変わっても、前の場面の雨音が少し残る。','画を先に切り替え、前カットの環境音を約0.6秒で落とす。新しい話し声に音を重ねない。'],
+ ['SND-05','SEを絞る','全部に音を付けた版と、完了の一拍だけを比べる。','操作音が説明をマスクするなら削る。意味が変わる完了の瞬間だけ短く鳴らす。'],
 ];
 const el=s=>document.querySelector(s), cards=el('#cards'), filters=el('#filters'), selection=new Set();
 let cat='', activeVideo=null;
@@ -54,7 +64,7 @@ function update(animate=true){
 for(const c of ['',...Object.keys(cats)]){const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'すべて';if(c)b.style.setProperty('--accent',cats[c][1]);b.onclick=()=>{cat=c;update()};filters.append(b)}
 for(const [id,name,summary,how] of rows){
  const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.cat=c;x.dataset.search=[id,name,summary,how,cats[c][0]].join(' ').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
- x.innerHTML='<video class="preview" controls playsinline preload="none" aria-label="'+name+'の見本"></video><div class="body"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span><span>'+id+'</span></div><h2>'+name+'</h2><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
+ x.innerHTML='<video class="preview" controls playsinline preload="none" aria-label="'+name+'の見本"></video><div class="body"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span><span>'+id+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div><h2>'+name+'</h2><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
  const v=x.querySelector('video');v.src='./'+id+'.mp4';v.poster='./'+id+'.jpg';
  v.addEventListener('play',()=>{if(activeVideo&&activeVideo!==v)activeVideo.pause();activeVideo=v});
  x.querySelector('button').onclick=()=>{if(selection.has(id))selection.delete(id);else selection.add(id);sync()};
