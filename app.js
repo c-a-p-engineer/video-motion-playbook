@@ -22,6 +22,11 @@ const rows=[
  ["TR-18", "カット・オン・アクション", "物が跳ぶ動作の途中で、同じ動作の別画角につなぐ。", "動作の途中でカットし、前後の動作位相と移動方向を合わせる。"],
  ["TR-19", "ジャンプカット", "同じ画角で途中の時間を抜き、物が飛んだように見せる。", "同じ画角の連続映像から途中を短く抜き、時間が意図的に飛んだと分かるようにする。"],
  ["TR-20", "ダイアゴナルワイプ", "斜めの境界が画面を横切って次の画になる。", "斜めの境界を同じ向きに動かし、次の画を広げる。重要な文字は切り替え後に出す。"],
+ ["TR-21", "ページターン", "紙の端がめくれ、丸まった裏面の向こうから次の画が現れる。", "画の端からカールを動かし、紙の裏面と次の画に落ちる影を合わせる。ページや章をめくる見せ方に使う。"],
+ ["TR-22", "モザイク・トランジション", "画を粗いブロックにして切り替え、次の画の細部を戻す。", "切り替え前に画素ブロックを段階的に大きくし、最も粗いところで画を切り替えてから細かく戻す。"],
+ ["TR-23", "フィルムバーン・トランジション", "赤から金色の光漏れが画を覆い、その下で次の画に変わる。", "暖色の光を滑らかに広げ、露光が最も強いところで次の画につなぐ。白の連続フラッシュにはしない。"],
+ ["TR-24", "スプリットスクリーン・トランジション", "現在と次の画を分割して並べ、最後に次の画だけ全画面にする。", "画面を分割して前後の画を短く同居させ、次の画の枠を全画面まで広げる。"],
+
  ['CAM-01','寄り','大事な一か所へ視線を集める。','要点の直前から対象へゆっくり寄り、着地後は保持。文字や人物を端で切らない。'],
  ['CAM-02','引き','細部から全体へ。どこを見ていたかを明かす。','細部から約18フレームで引いて、周囲との関係を見せる。文字が読めないほど縮めない。'],
  ['CAM-03','正面から斜めへ','角度を変えて、正面では見えない奥行きを見せる。','視点を正面から斜めへ移し、対象の中心は大きく動かさない。図解の主要文字は正面固定。'],
@@ -37,6 +42,11 @@ const rows=[
  ["CAM-13", "ハイアングル", "高い位置から見下ろし、頭や足元の配置を見せる。", "カメラを被写体より高く置いて斜め下へ向ける。真上のトップショットとは区別する。"],
  ["CAM-14", "ダッチアングル", "画面そのものを傾け、水平線を斜めにする。", "レンズの向きを変えるだけでなく光軸を中心にカメラを回し、水平線を傾ける。"],
  ["CAM-15", "チルトアップ", "位置を変えず、カメラを下から上へ振る。", "カメラの位置を固定し、カメラの向きだけを上へ振って足元から顔へ視線を移す。"],
+ ["CAM-16", "パン", "カメラを据えたまま、向きだけを左右に振る。", "固定位置から水平に振って見せる範囲を移す。カメラ自体を横移動させない。"],
+ ["CAM-17", "ドリーズーム", "主役の大きさをほぼ保ち、背景の見え方だけを変える。", "カメラを前進させながら焦点距離を短くし、主役の画面上の大きさを保つ。"],
+ ["CAM-18", "ミディアムクローズアップ", "胸から上を映して、表情と上半身の身振りを拾う。", "ミディアムショットより寄り、胸から頭を収める。表情だけに絞るクローズアップとは使い分ける。"],
+ ["CAM-19", "ラックフォーカス", "カットせずに、手前の物から奥の主役へピントを送る。", "カメラも画角も固定。手前から奥へ焦点を移し、画の中で注目先だけを切り替える。"],
+
  ['TEXT-01','キーワード着地','決めの単語だけを大きく出す。','強調語の発話アクセントに合わせて出現。着地後は等倍で止め、残りの文字は動かさない。'],
  ['TEXT-02','段階表示','読める長さに区切って、発話に沿って出す。','文節の始まりに合わせて順番に表示。意味の切れ目で分け、最後は全文が読める長さで保持。'],
  ['TEXT-03','強調マーカー','視線を、いま読む語に導く。','強調したい瞬間から短い動きで下線を伸ばす。マーカー色はその要点専用とし、段落全体は塗らない。'],
@@ -49,6 +59,11 @@ const rows=[
  ["TEXT-10", "テキストパス", "文字を短いアーチに沿わせる。", "タイトルなど短い文字だけを曲線に沿わせる。長文や説明字幕は直線にする。"],
  ["TEXT-11", "エンドロール", "終わりのクレジットを上に流す。", "一定速度で縦にスクロールさせ、名前や肩書を読める速度にする。"],
  ["TEXT-12", "ストロークと塗り", "塗りを保ったまま文字の外周に線を足す。", "明暗が変わる背景で文字が埋もれないよう、細い縁取りを使う。文字の穴をつぶさない。"],
+ ["TEXT-13", "タイプオン", "文字列を一文字ずつ出し、入力や端末の処理中を表現する。", "入力中を示す場面に限り、一文字ずつ等間隔で表示。全文が表示された後は読む時間を残す。"],
+ ["TEXT-14", "スタッガー", "文字ごとに動き出す時刻をずらす。文字は消えず、波のように動く。", "全字に同じ上下動を付け、始点だけを数フレームずらす。タイプオンとは異なり文字の表示は維持する。"],
+ ["TEXT-15", "ローワーサード", "映像の下方に名前と肩書を重ね、話者を紹介する。", "初登場の下方に氏名と肩書を配置し、顔・手元やプラットフォームUIを避ける。"],
+ ["TEXT-16", "グリッチ・テキスト", "文字の横帯がずれ、デジタル信号の乱れを思わせる。", "短い一度の部分的な横ずれに留め、激しい点滅は避ける。演出後は文字を元に戻す。"],
+
  ['FX-01','数字スナップ','カウントしてから、決めの数字で止まる。','見せ場で確定値に止め、短い拡大のあと保持。概数・範囲は確定値のように演出しない。'],
  ['FX-02','スポット強調','周りを少し暗くして、見る場所を一つに。','要点の周囲だけを短く減光し、対象と字幕の読める明るさを確保。全画面フラッシュを避ける。'],
  ['FX-03','矢印で追う','ものやデータが、どこからどこに移るかを示す。','説明に合わせ起点から矢印を伸ばし、着地後にラベルを表示。矢印が読める前に切らない。'],
@@ -57,6 +72,11 @@ const rows=[
  ['FX-06','変更箇所だけを囲う','資料はそのまま、変わった一行だけ拾う。','枠は変更した行だけに付ける。囲った直後に短く何が変わったか示す。'],
  ["FX-07", "セーフエリア", "縦動画のUIや画面端に、字幕を隠されないようにする。", "この動画を表示する画面で重なるボタンやUIを確認し、字幕を安全域へ移す。破線は検品用にし、完成画には残さない。"],
  ["FX-08", "コールアウト（引き出し線）", "部品と説明を線でつないで対象を示す。", "対象の近くを囲い、引き出し線を短く伸ばして外のラベルに結ぶ。流れを示す矢印とは使い分ける。"],
+ ["FX-09", "アルファマット", "前景の透明度をもとに、模様の見える範囲を決める。", "切り抜きの形を別レイヤーに置き、そのアルファを模様に適用。色や明るさではなく透明度を使う。"],
+ ["FX-10", "クロマキー", "緑の背景だけを抜いて、別の背景に差し替える。", "背景色をキー指定し、輪郭と色かぶりを確認。被写体に同じ色を使わない。"],
+ ["FX-11", "スクリーン合成", "黒を含む発光素材を重ね、明るい部分だけが残るように見せる。", "光の素材にスクリーンを設定。下の画を暗くせず、重なった場所は明るくする。"],
+ ["FX-12", "モーショントラッキング", "動く物の座標にラベルを追従させる。", "追跡点を指定し、その位置変化をラベルに適用。遮蔽やフレーム外でずれないか確認。"],
+
  ['SND-01','音ハメ','同じ音でも、画と一致すると動きが締まる。','画の動きが止まる瞬間と打音の先頭を揃える。SEが前後にずれないか再生で確認。'],
  ['SND-02','効果音（SE）','何が起きたかを、音でも伝える。','移動は軽いスウィッシュ、確定は短い打音。全字幕や全操作に同じ音を鳴らさない。'],
  ['SND-03','BGMの音抜き','直前だけ音を引いて、見せ場を際立たせる。','発話を邪魔しない音量を保ち、要点前で短く曲を抜く。着地直後から自然に戻す。'],
@@ -73,31 +93,56 @@ const rows=[
  ["COL-06", "リムライト", "後方から光を当て、輪郭を背景から分離する。", "被写体の後ろに光を置き、輪郭に細く光を入れる。正面や背景を必要以上に照らさない。"],
  ["COL-07", "ハイキーライティング", "補助光を増やし、明るく影の浅い画にする。", "大きな光源と補助光で影を浅くして、画全体を明るく保つ。露出を上げるだけで白飛びさせない。"],
  ["COL-08", "ローキーライティング", "暗部を残し、明るい部分との対比で形を見せる。", "補助光を抑えて、主光源の当たる面を選ぶ。暗部を残しつつ、必要な輪郭は潰さない。"],
+ ["COL-09", "三点照明", "主光・補助光・輪郭光を段階的に重ねる。", "主光で立体感を作り、補助光で影を調整し、背後の輪郭光で背景から離す。"],
+ ["COL-10", "バウンスライト", "白い反射板で主光を返し、影側を照らす。", "影が暗すぎるときは、影側に白い反射板を置き、主光を被写体へ返す。角度で反射量を調整する。"],
+ ["COL-11", "ハードライトとソフトライト", "光源の見かけの大きさで、影の境界が変わる。", "光源を被写体から見て大きくすると、影の半影が広がる。光量を揃えて境界を比較する。"],
+
  ['TIM-01','答えの前にひと呼吸','問いを出したら、答えを出すまで短く待つ。','問いを読める時間を取り、答えを出す前に短い間を作る。間を埋めるためだけの動きは足さない。'],
  ['TIM-02','図解を読ませてから切る','矢印やラベルが出そろった瞬間に画面を消さない。','図が完成してから、要点を一度追える長さで止める。図が複雑なほど保持時間を長くする。'],
  ['TIM-03','要約は速く、結論はゆっくり','いくつかの要点を短く見せ、最後の一言だけ止めて読ませる。','前半は短いカットで情報をまとめる。結論は画を動かさず、読める長さで保持する。'],
+ ["TIM-04", "ステップアニメーション", "同じ動きでも、同じ姿勢を数フレーム保持するとコマ撮りのように見える。", "動きを補間せず、各ポーズを約6フレーム保持してから次へ進める。見せ場だけ細かく刻んでもよい。実写のコマ撮りとは区別する。"],
+
  ['DOC-01','図解を一工程ずつ出す','手順の数だけ、見る順番を画で案内する。','説明に合わせて一工程ずつ表示し、前の工程は残す。最後に全体がつながった状態を見せる。'],
  ['DOC-02','比較の基準をそろえる','同じ数字は同じ位置、同じ長さにして比べる。','目盛りの始点と上限、表示位置を揃える。比較する文字や数字を同時に読めるサイズにする。'],
  ['DOC-03','操作箇所へ寄って見せる','小さなボタンを探させず、使う場所だけ寄って示す。','まず操作する画面全体を見せ、次に対象へ寄って枠や矢印を出す。ボタンを隠す装飾は入れない。'],
  ["MAT-01", "マットと金属調", "同じ球に光を動かし、広くぼける光と輪郭が鋭い反射を比べる。", "形と照明を揃えて、反射の広がりや映り込みだけで素材の違いを見せる。"],
  ["MAT-02", "透過と不透明", "背後に同じ模様を置くと、透明かどうかが分かる。", "同じ背景を物体の後ろに置いて、見える部分と隠れる部分で透過の違いを示す。"],
  ["MAT-03", "滑らかな面と細かな凹凸", "同じ形でも、光が動くと表面の細かな起伏が読める。", "色と形を揃え、斜めから同じ光を動かして、表面にできる細かい陰影の差を見せる。"],
+ ["MAT-04", "ラフネス", "表面の粗さで、反射の輪郭が鋭くも、ぼけても見える。", "金属度と照明を固定し、ラフネスだけを変える。小さいほど映り込みがはっきりする。"],
+ ["MAT-05", "メタリック", "非金属は表面色と光沢が別。金属では反射自体が色づく。", "素材色とラフネスを固定し、メタリック 0 と 1 を見比べる。中間値は素材が混在する箇所に。"],
+ ["MAT-06", "バンプマッピング", "表面の陰影だけで凹凸を見せる。外形は変わらない。", "高さパターンで表面法線を変え、シルエットを維持する。近景で輪郭の変形が必要なら使い分ける。"],
+ ["MAT-07", "ディスプレイスメント", "表面そのものを押し出すので、球の縁まで波打つ。", "十分に分割した表面の位置を高さパターンに沿って変える。バンプとの違いは輪郭で確認する。"],
+ ["MAT-08", "エミッション", "外からの光を弱めても、自分で光る部分は暗くならない。", "ロゴなどの発光部分だけをエミッションで出す。今回は光のにじみや周囲への照り返しを加えない。"],
+ ["MAT-09", "クリアコート", "本体の反射に、透明な上塗りの鋭い反射が加わる。", "本体の素材を保ち、透明な上塗りの反射を別の層として足す。車の塗装や塗り仕上げに。"],
+ ["MAT-10", "異方性反射", "反射のぼけが、一方向に伸びて見える。", "反射の広がりを方向によって変え、金属の研磨の目との関係を確認する。光源や色を変えずハイライトを見比べる。"],
+
  ["WIR-01", "面とワイヤーを切り替える", "形だけでなく、どういう面のつながりかを見せる。", "同じ形・角度でワイヤーを重ね、輪郭と面の線を区別して見せる。"],
  ["WIR-02", "奥側の線も見せる", "手前の線と、面の裏にある線を区別する。", "奥側の線は細く淡くして手前と区別する。必要な箇所だけ透過表示にする。"],
  ["WIR-03", "メッシュの細かさを比べる", "同じ形で、面の数が増えると何が変わるかを示す。", "元形状・画角・サイズを揃える。線を増やしただけなのか、輪郭も滑らかになったのかを区別する。"],
+ ["WIR-04", "ソリッド表示への切り替え", "回る立体の線画に、影のついた面が左から現れる。", "形と視点は変えず、ワイヤーフレーム表示から陰影付きのソリッド表示へ、マスクで連続的に切り替える。"],
+ ["WIR-05", "トポロジー可視化", "輪郭だけでは分からない、表面の頂点と辺のつながりを見せる。", "陰影付きの面を固定し、回転する形の表側にだけ緯線・経線を加える。線の色を分け、背面を透視するX-Ray表示とは区別する。"],
+
  ["ACT-01", "キャラクターブロッキング（追いかけっこ）", "二人が走るだけでなく、距離が縮まることで追っていると伝わる。", "両者の進路が読める画角にし、追う側が少しずつ距離を詰める。走るポーズを揃え、距離だけで比較する。"],
  ["ACT-02", "接点の固定（手つなぎ）", "二人が歩いても、つないだ手の接点が離れない。", "両手が重なる共通の接点を作り、足の動きとは独立して位置を追従させる。歩行中も隙間や貫通を確認する。"],
  ["ACT-03", "アクティングの間（泣く前）", "いきなり泣く版と、しょんぼりしてから泣く版を比べる。", "眉と頭と肩でしょんぼりを先に見せ、短く止めた後で涙を出す。涙の大きさは強調しすぎない。"],
+ ["ACT-04", "アンティシペーション", "跳ぶ前にいったん沈むと、次の動きが予告される。", "跳躍の直前に腰と頭を下げる予備動作を一拍だけ置く。目的の動きとは逆向きに力をため、踏切を読ませる。"],
+ ["ACT-05", "スクウォッシュ＆ストレッチ", "落下中は伸び、着地でつぶれる。同じ球でも弾力が見える。", "落下中は縦長、着地時は横長に変形させる。縦方向を y 倍にしたら横・奥行きをそれぞれ 1/√y 倍にして、変形前後で体積感を保つ。"],
+ ["ACT-06", "フォロースルー", "胴体が止まってからも、先端が少し行き過ぎて戻る。", "本体が止まる瞬間に付属部を止めず、慣性で少し行き過ぎてから減衰させる。付属部の根元は本体につないだままにする。"],
+
 ];
-const commonNames={"TR-01": "ビートカット", "TR-03": "水平ワイプ", "TR-05": "オクルージョン・トランジション", "TR-07": "プッシュ・トランジション", "TR-08": "ディップ・トゥ・ブラック", "TR-09": "ズーム・トランジション", "CAM-01": "プッシュイン", "CAM-02": "プルバック", "CAM-03": "アングルチェンジ", "CAM-04": "モーションパララックス", "CAM-05": "トップショット", "CAM-06": "リードルーム", "TEXT-01": "ポップイン", "TEXT-03": "アンダーライン・アニメーション", "TEXT-04": "カラーコーディング", "TEXT-05": "マスクリビール", "TEXT-07": "トラッキング・アニメーション", "TEXT-08": "タイポグラフィック・ヒエラルキー", "TEXT-12": "アウトラインテキスト", "FX-01": "カウントアップ", "FX-02": "スポットライト・エフェクト", "FX-03": "アニメーション矢印", "FX-04": "棒グラフ", "FX-05": "分解図", "FX-06": "ボックスハイライト", "FX-08": "コールアウト", "SND-01": "ビートシンク（音ハメ）", "SND-03": "ミュージックドロップアウト", "SND-05": "選択的な効果音", "SND-08": "周波数マスキング", "COL-01": "明度コントラスト", "COL-02": "暖色・寒色対比", "COL-03": "輝度コントラスト", "TIM-01": "ドラマティック・ポーズ", "TIM-02": "ホールド", "TIM-03": "ペーシング", "DOC-01": "段階的開示", "DOC-02": "共通スケール", "DOC-03": "スクリーンズーム", "MAT-01": "ラフネスとメタリック", "MAT-02": "透過と不透明", "MAT-03": "法線による陰影", "WIR-01": "ワイヤーフレーム・オーバーレイ", "WIR-02": "X-Ray表示", "WIR-03": "ポリゴン密度", "ACT-01": "キャラクター・ブロッキング", "ACT-02": "接点の固定", "ACT-03": "演技の間", "TR-02": "マッチカット", "TR-04": "ディゾルブ", "TR-06": "Jカット", "TR-10": "フォーカス・トランジション", "TR-11": "ウィップパン", "TR-12": "クロックワイプ", "CAM-07": "エクストリーム・ロングショット", "CAM-08": "ロングショット", "CAM-09": "ミディアムショット", "CAM-10": "クローズアップ", "CAM-11": "エクストリーム・クローズアップ", "CAM-12": "ローアングル", "CAM-13": "ハイアングル", "CAM-14": "ダッチアングル", "CAM-15": "チルトアップ", "TR-13": "ハードカット", "TR-14": "アイリスイン", "TR-15": "ディップ・トゥ・ホワイト", "TR-16": "スプリットワイプ", "TR-17": "ルミナンスワイプ", "TR-18": "カット・オン・アクション", "TR-19": "ジャンプカット", "TR-20": "ダイアゴナルワイプ", "COL-04": "キーライト", "COL-05": "フィルライト", "COL-06": "リムライト", "COL-07": "ハイキーライティング", "COL-08": "ローキーライティング"};
-const aliases={"TR-01": "Beat Cut", "TR-03": "Horizontal Wipe", "TR-05": "Occlusion Transition", "TR-07": "Push Transition", "TR-08": "Dip to Black", "TR-09": "Zoom Transition", "CAM-01": "Push-in", "CAM-02": "Pullback", "CAM-03": "Angle Change", "CAM-04": "Motion Parallax", "CAM-05": "Overhead Shot", "CAM-06": "Lead Room", "TEXT-01": "Pop-in", "TEXT-03": "Animated Underline", "TEXT-04": "Color Coding", "TEXT-05": "Mask Reveal", "TEXT-07": "Animated Tracking", "TEXT-08": "Typographic Hierarchy", "TEXT-12": "Text Stroke", "FX-01": "Count-up", "FX-02": "Spotlight Effect", "FX-03": "Animated Arrow", "FX-04": "Bar Chart", "FX-05": "Exploded View", "FX-06": "Box Highlight", "FX-08": "Callout", "SND-01": "Beat Sync", "SND-03": "Music Dropout", "SND-08": "Frequency Masking", "COL-01": "Value Contrast", "COL-02": "Warm–Cool Contrast", "COL-03": "Luminance Contrast", "TIM-01": "Dramatic Pause", "TIM-02": "Hold", "TIM-03": "Pacing", "DOC-01": "Progressive Disclosure", "DOC-02": "Shared Scale", "DOC-03": "Screen Zoom", "MAT-01": "Roughness and Metallic", "MAT-02": "Transparency and Opacity", "MAT-03": "Normal Shading", "WIR-01": "Wireframe Overlay", "WIR-02": "X-Ray", "WIR-03": "Polygon Density", "ACT-01": "Character Blocking", "ACT-02": "Contact Lock", "ACT-03": "Acting Timing", "TR-02": "Match Cut", "TR-04": "Dissolve", "TR-06": "J-cut", "TR-10": "Focus Transition", "TR-11": "Whip Pan", "TR-12": "Clock Wipe", "CAM-07": "Extreme Long Shot (ELS)", "CAM-08": "Long Shot (LS)", "CAM-09": "Medium Shot (MS)", "CAM-10": "Close-up (CU)", "CAM-11": "Extreme Close-up (ECU)", "CAM-12": "Low Angle", "CAM-13": "High Angle", "CAM-14": "Dutch Angle", "CAM-15": "Tilt Up", "TR-13": "Hard cut", "TR-14": "Iris in / Circle open", "TR-15": "Dip to white", "TR-16": "Split wipe", "TR-17": "Luminance wipe / Luma matte transition", "TR-18": "Cut on action / Match on action", "TR-19": "Jump cut", "TR-20": "Diagonal wipe", "COL-04": "Key Light", "COL-05": "Fill Light", "COL-06": "Rim Light", "COL-07": "High-key Lighting", "COL-08": "Low-key Lighting"};
+const commonNames={"TR-01": "ビートカット", "TR-03": "水平ワイプ", "TR-05": "オクルージョン・トランジション", "TR-07": "プッシュ・トランジション", "TR-08": "ディップ・トゥ・ブラック", "TR-09": "ズーム・トランジション", "CAM-01": "プッシュイン", "CAM-02": "プルバック", "CAM-03": "アングルチェンジ", "CAM-04": "モーションパララックス", "CAM-05": "トップショット", "CAM-06": "リードルーム", "TEXT-01": "ポップイン", "TEXT-03": "アンダーライン・アニメーション", "TEXT-04": "カラーコーディング", "TEXT-05": "マスクリビール", "TEXT-07": "トラッキング・アニメーション", "TEXT-08": "タイポグラフィック・ヒエラルキー", "TEXT-12": "アウトラインテキスト", "FX-01": "カウントアップ", "FX-02": "スポットライト・エフェクト", "FX-03": "アニメーション矢印", "FX-04": "棒グラフ", "FX-05": "分解図", "FX-06": "ボックスハイライト", "FX-08": "コールアウト", "SND-01": "ビートシンク（音ハメ）", "SND-03": "ミュージックドロップアウト", "SND-05": "選択的な効果音", "SND-08": "周波数マスキング", "COL-01": "明度コントラスト", "COL-02": "暖色・寒色対比", "COL-03": "輝度コントラスト", "TIM-01": "ドラマティック・ポーズ", "TIM-02": "ホールド", "TIM-03": "ペーシング", "DOC-01": "段階的開示", "DOC-02": "共通スケール", "DOC-03": "スクリーンズーム", "MAT-01": "ラフネスとメタリック", "MAT-02": "透過と不透明", "MAT-03": "法線による陰影", "WIR-01": "ワイヤーフレーム・オーバーレイ", "WIR-02": "X-Ray表示", "WIR-03": "ポリゴン密度", "ACT-01": "キャラクター・ブロッキング", "ACT-02": "接点の固定", "ACT-03": "演技の間", "TR-02": "マッチカット", "TR-04": "ディゾルブ", "TR-06": "Jカット", "TR-10": "フォーカス・トランジション", "TR-11": "ウィップパン", "TR-12": "クロックワイプ", "CAM-07": "エクストリーム・ロングショット", "CAM-08": "ロングショット", "CAM-09": "ミディアムショット", "CAM-10": "クローズアップ", "CAM-11": "エクストリーム・クローズアップ", "CAM-12": "ローアングル", "CAM-13": "ハイアングル", "CAM-14": "ダッチアングル", "CAM-15": "チルトアップ", "TR-13": "ハードカット", "TR-14": "アイリスイン", "TR-15": "ディップ・トゥ・ホワイト", "TR-16": "スプリットワイプ", "TR-17": "ルミナンスワイプ", "TR-18": "カット・オン・アクション", "TR-19": "ジャンプカット", "TR-20": "ダイアゴナルワイプ", "COL-04": "キーライト", "COL-05": "フィルライト", "COL-06": "リムライト", "COL-07": "ハイキーライティング", "COL-08": "ローキーライティング", "MAT-04": "ラフネス", "MAT-05": "メタリック", "MAT-06": "バンプマッピング", "MAT-07": "ディスプレイスメント", "MAT-08": "エミッション", "MAT-09": "クリアコート", "MAT-10": "異方性反射", "TIM-04": "ステップアニメーション", "WIR-04": "ソリッド表示への切り替え", "WIR-05": "トポロジー可視化", "FX-09": "アルファマット", "FX-10": "クロマキー", "FX-11": "スクリーン合成", "FX-12": "モーショントラッキング", "CAM-16": "パン", "CAM-17": "ドリーズーム", "CAM-18": "ミディアムクローズアップ", "CAM-19": "ラックフォーカス", "TR-21": "ページターン", "TR-22": "モザイク・トランジション", "TR-23": "フィルムバーン・トランジション", "TR-24": "スプリットスクリーン・トランジション", "TEXT-13": "タイプオン", "TEXT-14": "スタッガー", "TEXT-15": "ローワーサード", "TEXT-16": "グリッチ・テキスト", "COL-09": "三点照明", "COL-10": "バウンスライト", "COL-11": "ハードライトとソフトライト", "ACT-04": "アンティシペーション", "ACT-05": "スクウォッシュ＆ストレッチ", "ACT-06": "フォロースルー"};
+const aliases={"TR-01": "Beat Cut", "TR-03": "Horizontal Wipe", "TR-05": "Occlusion Transition", "TR-07": "Push Transition", "TR-08": "Dip to Black", "TR-09": "Zoom Transition", "CAM-01": "Push-in", "CAM-02": "Pullback", "CAM-03": "Angle Change", "CAM-04": "Motion Parallax", "CAM-05": "Overhead Shot", "CAM-06": "Lead Room", "TEXT-01": "Pop-in", "TEXT-03": "Animated Underline", "TEXT-04": "Color Coding", "TEXT-05": "Mask Reveal", "TEXT-07": "Animated Tracking", "TEXT-08": "Typographic Hierarchy", "TEXT-12": "Text Stroke", "FX-01": "Count-up", "FX-02": "Spotlight Effect", "FX-03": "Animated Arrow", "FX-04": "Bar Chart", "FX-05": "Exploded View", "FX-06": "Box Highlight", "FX-08": "Callout", "SND-01": "Beat Sync", "SND-03": "Music Dropout", "SND-08": "Frequency Masking", "COL-01": "Value Contrast", "COL-02": "Warm–Cool Contrast", "COL-03": "Luminance Contrast", "TIM-01": "Dramatic Pause", "TIM-02": "Hold", "TIM-03": "Pacing", "DOC-01": "Progressive Disclosure", "DOC-02": "Shared Scale", "DOC-03": "Screen Zoom", "MAT-01": "Roughness and Metallic", "MAT-02": "Transparency and Opacity", "MAT-03": "Normal Shading", "WIR-01": "Wireframe Overlay", "WIR-02": "X-Ray", "WIR-03": "Polygon Density", "ACT-01": "Character Blocking", "ACT-02": "Contact Lock", "ACT-03": "Acting Timing", "TR-02": "Match Cut", "TR-04": "Dissolve", "TR-06": "J-cut", "TR-10": "Focus Transition", "TR-11": "Whip Pan", "TR-12": "Clock Wipe", "CAM-07": "Extreme Long Shot (ELS)", "CAM-08": "Long Shot (LS)", "CAM-09": "Medium Shot (MS)", "CAM-10": "Close-up (CU)", "CAM-11": "Extreme Close-up (ECU)", "CAM-12": "Low Angle", "CAM-13": "High Angle", "CAM-14": "Dutch Angle", "CAM-15": "Tilt Up", "TR-13": "Hard cut", "TR-14": "Iris in / Circle open", "TR-15": "Dip to white", "TR-16": "Split wipe", "TR-17": "Luminance wipe / Luma matte transition", "TR-18": "Cut on action / Match on action", "TR-19": "Jump cut", "TR-20": "Diagonal wipe", "COL-04": "Key Light", "COL-05": "Fill Light", "COL-06": "Rim Light", "COL-07": "High-key Lighting", "COL-08": "Low-key Lighting", "MAT-04": "Roughness", "MAT-05": "Metallic", "MAT-06": "Bump Mapping", "MAT-07": "Displacement", "MAT-08": "Emission", "MAT-09": "Clearcoat / Coat", "MAT-10": "Anisotropic Reflection", "TIM-04": "Stepped animation", "WIR-04": "Wireframe-to-solid reveal", "WIR-05": "Topology visualization", "FX-09": "Alpha Matte", "FX-10": "Chroma Key", "FX-11": "Screen Blend", "FX-12": "Motion Tracking", "CAM-16": "Pan", "CAM-17": "Dolly Zoom", "CAM-18": "Medium Close-up (MCU)", "CAM-19": "Rack Focus", "TR-21": "Page Turn", "TR-22": "Pixelate Transition", "TR-23": "Film Burn Transition", "TR-24": "Split-Screen Transition", "TEXT-13": "Type-on", "TEXT-14": "Stagger", "TEXT-15": "Lower Third", "TEXT-16": "Glitch Text", "COL-09": "Three-point Lighting", "COL-10": "Bounce Light", "COL-11": "Hard Light / Soft Light", "ACT-04": "Anticipation", "ACT-05": "Squash and Stretch", "ACT-06": "Follow-through"};
 const nameFor=(id,fallback)=>commonNames[id]||fallback;
 const groups={
- COL:{"コントラスト": ["COL-01", "COL-02", "COL-03"], "ライティング": ["COL-04", "COL-05", "COL-06", "COL-07", "COL-08"]},
- TR:{"カット編集": ["TR-01", "TR-02", "TR-13", "TR-18", "TR-19"], "ワイプ・マスク": ["TR-03", "TR-05", "TR-12", "TR-14", "TR-16", "TR-17", "TR-20"], "フェード・重ね方": ["TR-04", "TR-08", "TR-15"], "画面の移動": ["TR-07", "TR-09", "TR-10", "TR-11"], "音声でつなぐ": ["TR-06"]},
- CAM:{"カメラワーク": ["CAM-01", "CAM-02", "CAM-04", "CAM-15"], "撮影アングル": ["CAM-03", "CAM-05", "CAM-12", "CAM-13", "CAM-14"], "構図": ["CAM-06"], "ショットサイズ": ["CAM-07", "CAM-08", "CAM-09", "CAM-10", "CAM-11"]},
- TEXT:{'出し方と動き':['TEXT-01','TEXT-02','TEXT-05','TEXT-07','TEXT-08','TEXT-10','TEXT-11','TEXT-12'],'読ませ方と強調':['TEXT-03','TEXT-04','TEXT-06','TEXT-09']},
- FX:{'要点に注目':['FX-01','FX-02','FX-06','FX-07','FX-08'],'流れと比較':['FX-03','FX-04','FX-05']},
+ ACT:{"人物の配置と演技": ["ACT-01", "ACT-02", "ACT-03"], "予備動作": ["ACT-04"], "変形・弾力": ["ACT-05"], "残り動作": ["ACT-06"]},
+ WIR:{"トポロジー": ["WIR-01", "WIR-02", "WIR-03"], "表示モード": ["WIR-04"], "構造の可視化": ["WIR-05"]},
+ TIM:{"編集のテンポ": ["TIM-01", "TIM-02", "TIM-03"], "時間の刻み": ["TIM-04"]},
+ MAT:{"素材パラメーター": ["MAT-01", "MAT-02"], "表面の凹凸": ["MAT-03"], "反射と光": ["MAT-04", "MAT-05", "MAT-08", "MAT-09", "MAT-10"], "凹凸と形状": ["MAT-06", "MAT-07"]},
+ COL:{"コントラスト": ["COL-01", "COL-02", "COL-03"], "ライティング": ["COL-04", "COL-05", "COL-06", "COL-07", "COL-08", "COL-09", "COL-10", "COL-11"]},
+ TR:{"カット編集": ["TR-01", "TR-02", "TR-13", "TR-18", "TR-19"], "ワイプ・マスク": ["TR-03", "TR-05", "TR-12", "TR-14", "TR-16", "TR-17", "TR-20", "TR-21"], "フェード・重ね方": ["TR-04", "TR-08", "TR-15", "TR-22", "TR-23"], "画面の移動": ["TR-07", "TR-09", "TR-10", "TR-11", "TR-24"], "音声でつなぐ": ["TR-06"]},
+ CAM:{"カメラワーク": ["CAM-01", "CAM-02", "CAM-04", "CAM-15", "CAM-16", "CAM-17", "CAM-19"], "撮影アングル": ["CAM-03", "CAM-05", "CAM-12", "CAM-13", "CAM-14"], "構図": ["CAM-06"], "ショットサイズ": ["CAM-07", "CAM-08", "CAM-09", "CAM-10", "CAM-11", "CAM-18"]},
+ TEXT:{"出し方と動き": ["TEXT-01", "TEXT-02", "TEXT-05", "TEXT-07", "TEXT-08", "TEXT-10", "TEXT-11", "TEXT-12", "TEXT-13", "TEXT-14", "TEXT-16"], "読ませ方と強調": ["TEXT-03", "TEXT-04", "TEXT-06", "TEXT-09", "TEXT-15"]},
+ FX:{"要点に注目": ["FX-01", "FX-02", "FX-06", "FX-07", "FX-08"], "流れと比較": ["FX-03", "FX-04", "FX-05"], "合成": ["FX-09", "FX-10", "FX-11", "FX-12"]},
  SND:{'音と画をつなぐ':['SND-01','SND-04'],'音量と効果音':['SND-02','SND-03','SND-05','SND-06','SND-07','SND-08']}
 };
 const groupFor=Object.fromEntries(Object.values(groups).flatMap(g=>Object.entries(g).flatMap(([name,ids])=>ids.map(id=>[id,name]))));
@@ -154,10 +199,10 @@ function renderSubfilters(){
 for(const c of ['',...Object.keys(cats)]){const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'すべて';if(c)b.style.setProperty('--accent',cats[c][1]);b.onclick=()=>{cat=c;sub='';renderSubfilters();update()};filters.append(b)}
 const observePoster='IntersectionObserver' in window?new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(!entry.isIntersecting)continue;const v=entry.target;v.poster=v.dataset.poster;observer.unobserve(v)}},{rootMargin:'420px 0px'}):null;
 for(const [id,name,summary,how] of rows){
- const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.cat=c;x.dataset.group=groupFor[id]||'';x.dataset.search=[id,name,nameFor(id,name),aliases[id],summary,how,cats[c][0],x.dataset.group].join(' ').normalize('NFKC').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
+ const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.cat=c;x.dataset.group=groupFor[id]||'';x.dataset.search=[name,nameFor(id,name),aliases[id],summary,how,cats[c][0],x.dataset.group].join(' ').normalize('NFKC').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
  const title=nameFor(id,name);
- x.innerHTML='<div class="cardhead"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span><span>'+id+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div><h2>'+title+'</h2>'+(aliases[id]?'<div class="term-en" lang="en">'+aliases[id]+'</div>':'')+'</div><video class="preview" controls playsinline preload="none" aria-label="'+title+'の見本"></video><div class="body"><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
- const v=x.querySelector('video');v.src='./'+id+'.mp4';v.dataset.poster='./'+id+'.jpg';if(!observePoster)v.poster=v.dataset.poster;
+ x.innerHTML='<div class="cardhead"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div><h2>'+title+'</h2>'+(aliases[id]?'<div class="term-en" lang="en">'+aliases[id]+'</div>':'')+'</div><video class="preview" controls playsinline preload="none" aria-label="'+title+'の見本"></video><div class="body"><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
+ const v=x.querySelector('video');v.src='./'+id+'.mp4?v=20261226-guide';v.dataset.poster='./'+id+'.jpg?v=20261226-guide';if(!observePoster)v.poster=v.dataset.poster;
  v.addEventListener('play',()=>{if(activeVideo&&activeVideo!==v)activeVideo.pause();activeVideo=v});
  x.querySelector('button').onclick=()=>{if(selection.has(id))selection.delete(id);else selection.add(id);sync()};
  cards.append(x);observePoster?.observe(v);
