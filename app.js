@@ -328,7 +328,7 @@ for(const [id,name,summary,how] of rows){
  const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.key=id;x.dataset.cat=c;x.dataset.group=groupFor[id]||'';x.dataset.search=[name,nameFor(id,name),aliases[id],miniature.has(id)?'ミニチュア 模型 miniature':'',summary,how,recipes['action-sync'].ids.includes(id)?'アクション連動':'',cats[c][0],x.dataset.group].join(' ').normalize('NFKC').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
  const title=nameFor(id,name), cardTags=tags.filter(t=>t.ids.has(id));
  x.innerHTML='<div class="cardhead"><h2>'+title+'</h2>'+(aliases[id]?'<div class="term-en" lang="en">'+aliases[id]+'</div>':'')+'<div class="tagrow"><span class="pill">'+cats[c][0]+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div></div><video class="preview" controls playsinline preload="none" aria-label="'+title+'の見本"></video><div class="body"><p>'+summary+'</p><details><summary>使うときの指示</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
- const v=x.querySelector('video');v.src='./'+id+'.mp4?v=20261226-guide';v.dataset.poster='./'+id+'.jpg?v=20261226-guide';if(!observePoster)v.poster=v.dataset.poster;
+ const v=x.querySelector('video'), mediaVersion=recipes['action-sync'].ids.includes(id)?'20261226-pict-rig':'20261226-guide';v.src='./'+id+'.mp4?v='+mediaVersion;v.dataset.poster='./'+id+'.jpg?v='+mediaVersion;if(!observePoster)v.poster=v.dataset.poster;
  v.addEventListener('play',()=>{if(activeVideo&&activeVideo!==v)activeVideo.pause();activeVideo=v});
  if(cardTags.length){
   const tagList=document.createElement('div');tagList.className='card-tags';tagList.setAttribute('aria-label','用途タグ');
