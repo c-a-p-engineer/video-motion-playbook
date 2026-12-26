@@ -19,3 +19,37 @@
 #reset-filters{font-size:12px;min-width:max-content}.info{align-items:center;margin:10px 0}.info p{margin:0}#add-visible{font-size:12px}
 .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.card-tags span{color:#c5d8d2;border:1px solid var(--edge);border-radius:6px;padding:1px 6px;font-size:11px}
 @media(max-width:480px){.toolbar .query{max-width:none}.facet button{padding-inline:8px}.filter-help{font-size:11px}}
+
+/* Distinguish technique families, use cases and the output at narrow widths. */
+.facet h2{font-size:14px;color:var(--text);margin-bottom:7px}
+.tagfacet{border-top:1px solid var(--edge);padding-top:10px}
+#tagfilters button{font-weight:550;border-radius:999px}
+.cardhead{display:flex;flex-direction:column;gap:4px;padding:12px 13px 10px}
+.cardhead h2{margin:0;min-height:0;overflow-wrap:anywhere}
+.cardhead .term-en{margin:0}
+.cardhead .tagrow{margin-top:1px}
+.body p{line-height:1.65;font-size:14px}
+.body details{line-height:1.6;font-size:13px}
+.body summary{line-height:1.5;padding-block:3px}
+.dock .primary{flex:none}
+.legacy-note:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--muted);font-size:13px}
+.legacy-note button{font-size:12px}
+#output{font-size:14px;line-height:1.65;min-height:7rem;max-height:40dvh}
+@media(max-width:480px){
+ .intro{padding:15px 0 12px}
+ .intro p:last-child{margin-top:6px;font-size:14px}
+ .bar{height:49px;gap:7px}
+ .bar a:not(.brand){font-size:11px;white-space:nowrap}
+ .brand{font-size:13px;gap:5px}
+ .brand i{width:19px;height:19px;font-size:9px}
+ .toolbar{gap:6px}
+ .query{flex:1 1 100%;font-size:16px}
+ #reset-filters{font-size:12px;margin-left:auto}
+ .facet{margin-top:10px}
+ .facet nav{gap:5px}
+ .facet button{font-size:12px;padding-inline:8px;min-height:44px}
+ .dock small{max-width:min(43vw,160px)}
+ .dockline{gap:8px}
+ .dock .primary{font-size:13px;padding-inline:9px}
+ dialog{padding:12px}
+}
