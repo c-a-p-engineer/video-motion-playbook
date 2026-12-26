@@ -8,4 +8,4 @@
 
 .term-en{margin-top:.25rem;font-size:.77rem;color:var(--muted,#aaa);overflow-wrap:anywhere}
 
-.info{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 12px}.info>p:last-child{margin-left:auto}#recent{min-height:44px;padding:5px 12px;border-radius:10px}#recent[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#233930}@media(max-width:480px){.info>p:last-child{margin:0 0 5px;width:100%}}
+.info{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 12px}.info>p:last-child{margin-left:auto}:is(#recent,#punchy){min-height:44px;padding:5px 12px;border-radius:10px}:is(#recent,#punchy)[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#233930}@media(max-width:480px){.info>p:last-child{margin:0 0 5px;width:100%}}

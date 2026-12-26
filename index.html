@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111719"><meta name="description" content="音ハメ、画角、トランジションを見比べて選ぶ、動画演出の見本帳。">
-<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css?v=20261226-more">
-<script defer src="app.js?v=20261226-more"></script>
+<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css?v=20261226-short">
+<script defer src="app.js?v=20261226-short"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a href="./" class="brand"><i>▶</i> 動画演出の見本帳</a><a class="repo" href="https://github.com/c-a-p-engineer/video-motion-playbook">GitHub ↗</a> <a href="https://github.com/c-a-p-engineer/video-motion-playbook/blob/master/PRODUCTION-GUIDE.md">制作ガイド ↗</a></div></header>
@@ -12,7 +12,7 @@
   <section class="intro"><p class="kicker">MOTION PLAYBOOK</p><h1>動画演出の見本帳</h1><p>短い見本で演出を比較。使いたいものを選ぶと、制作に渡すプロンプトができます。</p></section>
   <section aria-label="サンプル一覧"><div class="toolbar"><nav id="filters" aria-label="カテゴリ"></nav><label class="query"><span aria-hidden="true">⌕</span><input type="search" id="query" placeholder="専門用語・英語名で検索" aria-label="専門用語・英語名で検索"></label></div>
   <nav id="subfilters" aria-label="カテゴリ内の絞り込み" hidden></nav>
-  <div class="info"><p id="count" aria-live="polite"></p><button id="recent" type="button" aria-pressed="false">新着</button><p>音の見本はプレイヤーのスピーカーで再生</p></div>
+  <div class="info"><p id="count" aria-live="polite"></p><button id="recent" type="button" aria-pressed="false">新着</button><button id="punchy" type="button" aria-pressed="false">ショート向け</button><p>音の見本はプレイヤーのスピーカーで再生</p></div>
   <div id="cards" class="cards"></div><p id="empty" hidden>一致する見本がありません。</p></section>
 </main>
 <aside class="dock"><div class="wrap dockline"><div><b id="pickcount">0件選択</b><small id="picknames">使いたい演出をカードで選択</small></div><button id="open" class="primary" disabled>プロンプトを見る →</button></div></aside>
