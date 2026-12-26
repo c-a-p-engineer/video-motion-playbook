@@ -195,7 +195,12 @@ const tags=[
  {id:"mood",label:"雰囲気づくり",ids:new Set(["TR-04","TR-05","TR-06","TR-08","TR-10","TR-15","TR-17","TR-23","CAM-04","CAM-07","CAM-14","CAM-17","CAM-26","CAM-27","CAM-28","TEXT-07","TEXT-10","TEXT-11","TEXT-16","FX-11","FX-17","FX-18","FX-19","SND-03","SND-04","SND-07","SND-09","SND-10","SND-11","SND-12","SND-14","SND-15","COL-02","COL-04","COL-05","COL-06","COL-07","COL-08","COL-09","COL-10","COL-11","TIM-01","TIM-03","MAT-01","MAT-02","MAT-03","MAT-04","MAT-08","MAT-09","MAT-10","MAT-11","MAT-12","MAT-13","MAT-14","MAT-15","MAT-16","MAT-17","MAT-18","ACT-03","CAM-30"])},
  {id:"story",label:"人物と動き",ids:new Set(["TR-02","TR-05","TR-06","TR-11","TR-18","TR-25","TR-26","TR-27","TR-28","CAM-03","CAM-06","CAM-07","CAM-08","CAM-09","CAM-10","CAM-11","CAM-12","CAM-13","CAM-15","CAM-16","CAM-18","CAM-20","CAM-21","CAM-22","CAM-23","TEXT-15","FX-10","FX-12","FX-13","FX-14","FX-16","SND-02","SND-04","SND-07","SND-09","SND-10","SND-11","TIM-04","TIM-05","TIM-06","TIM-07","TIM-08","ACT-01","ACT-02","ACT-03","ACT-04","ACT-05","ACT-06","ACT-07","ACT-08","ACT-09","ACT-10","ACT-11","ACT-12"])},
 ];
+const recipes=Object.fromEntries([["steps","操作手順を見せる","画面全体 → 押す場所 → 操作後の変化",["DOC-03","FX-06","TEXT-03"],"画面全体を一度見せ、押すボタンに寄って枠で示す。操作後の画面に切り替え、変わった表示の要点だけに下線を引く。"],["systems","仕組みを説明する","入口 → 処理 → 結果の順に見せる",["DOC-01","TEXT-04","FX-08"],"入力、処理、結果を説明と同時に一つずつ出す。役割ごとに色を固定し、説明が必要な部品だけ引き出し線を付ける。最後は図全体を残す。"],["numbers","数字の違いを見せる","同じ目盛り → 線の名前 → 結論",["DOC-02","DOC-08","TEXT-03"],"比較する折れ線の目盛りと単位を揃え、線の終点に系列名を直接付ける。最後に差が分かる数値や要点だけ下線で示す。"],["overhead-to-low","俯瞰から煽りへ","位置関係 → 高さと迫力",["CAM-05","TR-13","CAM-12"],"同じ被写体を真上から映して周囲との位置関係を見せる。高さを伝えるタイミングで、足元付近から見上げるカットへ直接切り替える。カメラが回り込む一続きの映像にはしない。"]].map(([key,title,flow,ids,direction])=>[key,{title,flow,ids,direction}]));
+const rowById=new Map(rows.map(r=>[r[0],r]));
 const params=new URLSearchParams(location.search);
+let recipePreview=Object.hasOwn(recipes,params.get('set'))?params.get('set'):'';
+const selectedRecipes=new Set();
+try{for(const key of JSON.parse(localStorage.getItem('motion-recipes-v1')||'[]'))if(Object.hasOwn(recipes,key))selectedRecipes.add(key)}catch{}
 const categorySlugs={TR:'transition',CAM:'camera',TEXT:'type',FX:'effects',SND:'sound',COL:'lighting',TIM:'timing',DOC:'diagram',MAT:'material',WIR:'wireframe',ACT:'acting'};
 const categories=new Set(Object.keys(cats).filter(c=>params.getAll('category').includes(categorySlugs[c])));
 const tagSelection=new Set(tags.filter(t=>params.getAll('tag').includes(t.id)||(t.id==='short'&&params.get('short')==='1')).map(t=>t.id));
@@ -206,10 +211,11 @@ el('#query').value=params.get('q')||'';
 const toggle=(set,value)=>set.has(value)?set.delete(value):set.add(value);
 function saveFilters(){
  const url=new URL(location.href);
- for(const k of ['category','tag','sub','new','short','mini','q'])url.searchParams.delete(k);
+ for(const k of ['category','tag','sub','new','short','mini','q','set'])url.searchParams.delete(k);
  categories.forEach(c=>url.searchParams.append('category',categorySlugs[c]));
  tagSelection.forEach(t=>url.searchParams.append('tag',t));
  if(legacyMini)url.searchParams.set('mini','1');
+ if(recipePreview)url.searchParams.set('set',recipePreview);
  subgroups.forEach(n=>url.searchParams.append('sub',n));
  if(el('#query').value.trim())url.searchParams.set('q',el('#query').value.trim());
  history.replaceState(null,'',url);
@@ -225,7 +231,7 @@ const promptOverrides={
  "CAM-25":["決めどころでカメラ位置を変えず、同じカット内の数フレームだけで画を素早く拡大する。","寄っていく動きに勢いが出る。瞬時に画が変わるパンチインとは違うリズムになる。"],
  "CAM-26":["俯瞰の町や室内を見せる場面で、画面中央付近の帯を残し、上下ほど徐々にぼかす。色や街の動きは変えない。","視界の一部だけにピントが合い、実景が小さな模型のように見える。"],
  "TEXT-04":["同じ意味に同じ色を割り当てる。例えば注意は橙、確定は緑。色だけに頼らず短いラベルも添える。","別の画面に切り替わっても、注意と確定をすぐ見分けられる。"],
- "FX-06":["比較資料の全体は動かさず、変えた一行や一項目だけを短く囲い、何が変わったか示す。","変更前後を読み直さなくても、違う箇所が一目で見つかる。"],
+ "FX-06":["画面の配置は動かさず、操作するボタンや変わった一項目だけ短く囲う。囲いで文字を隠さない。","見る場所が一目で分かり、操作箇所や変更点を探さずに済む。"],
  "SND-04":["切り替え直後だけ、前の場面の環境音を小さく残して自然に消す。次の話し声を覆わない。","画が切り替わっても、音だけが余韻として残り、移動が滑らかに感じられる。"],
  "COL-01":["見せたい対象を背景より明るくし、周囲は位置関係が分かる程度に残す。字幕の読みやすさも保つ。","色を追加しなくても、最初に見る場所が明暗差で伝わる。"]
 };
@@ -234,17 +240,17 @@ function buildPrompt(picks){
  return ['以下の演出を適切に含めてください。',...picks.map(([id,n,summary,how])=>{
   const [action,outcome]=promptOverrides[id]||[how,summary];
   return '・'+nameFor(id,n)+'\n  やること：'+action+'\n  見え方：'+outcome;
- })].join('\n\n');
+ }),...Object.entries(recipes).filter(([key,r])=>selectedRecipes.has(key)&&r.ids.every(id=>selection.has(id))).map(([,r])=>'組み合わせ（'+r.title+'）：'+r.direction)].join('\n\n');
 }
 function sync(){
- const picks=rows.filter(r=>selection.has(r[0]));
+ const picks=[...selection].map(id=>rowById.get(id)).filter(Boolean);
  for(const b of cards.querySelectorAll('[data-pick]')){const on=selection.has(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 選択中':'＋ プロンプトに追加';b.closest('.card').classList.toggle('chosen',on)}
  el('#pickcount').textContent=picks.length+'件選択';el('#picknames').textContent=picks.map(r=>nameFor(r[0],r[1])).join('、')||'使いたい演出をカードで選択';
  el('#open').disabled=!picks.length;
  const addable=visibleCards.filter(x=>!selection.has(x.dataset.key)).length;
- el('#add-visible').disabled=!addable||!(categories.size||tagSelection.size||legacyMini||el('#query').value.trim());
+ el('#add-visible').disabled=!addable||!(categories.size||tagSelection.size||legacyMini||recipePreview||el('#query').value.trim());
  el('#add-visible').textContent=addable?'表示中を追加（'+addable+'件）':'表示中を追加';
- try{localStorage.setItem('motion-picks-v1',JSON.stringify([...selection]))}catch{}
+ try{localStorage.setItem('motion-picks-v1',JSON.stringify([...selection]));localStorage.setItem('motion-recipes-v1',JSON.stringify([...selectedRecipes]))}catch{}
  for(const box of el('#picked').querySelectorAll('input[type="checkbox"]'))box.checked=selection.has(box.value);
  el('#output').value=buildPrompt(picks);
  el('#copy').disabled=!picks.length;
@@ -253,8 +259,8 @@ function sync(){
 }
 function openChecklist(){
  const list=el('#picked');list.replaceChildren();
- for(const [id,name] of rows){
-  if(!selection.has(id))continue;
+ for(const id of selection){
+  const [,name]=rowById.get(id);
   const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
   label.className='pickline';box.type='checkbox';box.value=id;box.checked=true;span.textContent=nameFor(id,name);
   box.addEventListener('change',()=>{if(box.checked)selection.add(id);else selection.delete(id);sync()});
@@ -271,14 +277,16 @@ function update(animate=true){
  el('#legacy-note').hidden=!legacyMini;
  visibleCards=[];
  for(const x of items){
-  const show=(!categories.size||categories.has(x.dataset.cat))&&(!subgroups.size||subgroups.has(x.dataset.group))
+  const show=(!recipePreview||recipes[recipePreview].ids.includes(x.dataset.key))&&(!categories.size||categories.has(x.dataset.cat))&&(!subgroups.size||subgroups.has(x.dataset.group))
    &&(!selectedTags.length||selectedTags.some(t=>t.ids.has(x.dataset.key)))&&tokens.every(q=>x.dataset.search.includes(q));
   if(!show&&activeVideo===x.querySelector('video'))activeVideo.pause();
-  x.hidden=!show;if(show)visibleCards.push(x);
+  x.hidden=!show;x.style.order=recipePreview?String(recipes[recipePreview].ids.indexOf(x.dataset.key)):'';if(show)visibleCards.push(x);
  }
+ el('#recipe-note').hidden=!recipePreview;
+ el('#recipe-label').textContent=recipePreview?'見本セット：'+recipes[recipePreview].title:'';
  el('#empty').hidden=!!visibleCards.length;
  el('#count').textContent=visibleCards.length+'件の見本';
- el('#reset-filters').disabled=!(categories.size||tagSelection.size||legacyMini||el('#query').value);
+ el('#reset-filters').disabled=!(categories.size||tagSelection.size||legacyMini||recipePreview||el('#query').value);
  for(const b of filters.children)b.setAttribute('aria-pressed',b.dataset.cat?categories.has(b.dataset.cat):!categories.size);
  for(const b of el('#tagfilters').children)b.setAttribute('aria-pressed',tagSelection.has(b.dataset.tag));
  for(const b of el('#subfilters').children)b.setAttribute('aria-pressed',b.dataset.group?subgroups.has(b.dataset.group):!subgroups.size);
@@ -327,11 +335,27 @@ for(const [id,name,summary,how] of rows){
  x.querySelector('[data-pick]').onclick=()=>{if(selection.has(id))selection.delete(id);else selection.add(id);sync()};
  cards.append(x);observePoster?.observe(v);
 }
+const recipeList=el('#recipe-list');
+if(recipePreview)el('#recipe-panel').open=true;
+for(const [key,r] of Object.entries(recipes)){
+ const item=document.createElement('article');item.className='recipe-item';
+ const h=document.createElement('h3');h.textContent=r.title;
+ const flow=document.createElement('p');flow.className='recipe-flow';flow.textContent=r.flow;
+ const names=document.createElement('p');names.className='recipe-names';names.textContent=r.ids.map(id=>nameFor(id,rowById.get(id)[1])).join(' → ');
+ const controls=document.createElement('div');controls.className='recipe-actions';
+ const preview=document.createElement('button');preview.type='button';preview.textContent='3つの見本を見る';preview.setAttribute('aria-label',r.title+'の見本を見る');
+ preview.onclick=()=>{resetFilters();recipePreview=key;changed();el('#clear-recipe').focus();el('#recipe-note').scrollIntoView({block:'center'});};
+ const add=document.createElement('button');add.type='button';add.className='primary';add.textContent='セットを追加';add.setAttribute('aria-label',r.title+'をセットで追加');
+ add.onclick=()=>{r.ids.forEach(id=>selection.add(id));selectedRecipes.add(key);openChecklist();};
+ controls.append(preview,add);item.append(h,flow,names,controls);recipeList.append(item);
+}
+function resetFilters(){categories.clear();tagSelection.clear();legacyMini=false;recipePreview='';subgroups.clear();el('#query').value='';renderSubfilters();}
+el('#clear-recipe').onclick=()=>{recipePreview='';changed();el('#query').focus();};
 el('#query').addEventListener('input',changed);
 el('#clear-legacy').onclick=()=>{legacyMini=false;changed()};
-el('#reset-filters').onclick=()=>{categories.clear();tagSelection.clear();legacyMini=false;subgroups.clear();el('#query').value='';renderSubfilters();changed()};
-el('#add-visible').onclick=()=>{visibleCards.forEach(x=>selection.add(x.dataset.key));sync();el('#open').focus()};
+el('#reset-filters').onclick=()=>{resetFilters();changed()};
+el('#add-visible').onclick=()=>{if(recipePreview&&visibleCards.length===recipes[recipePreview].ids.length){recipes[recipePreview].ids.forEach(id=>selection.add(id));selectedRecipes.add(recipePreview)}else visibleCards.forEach(x=>selection.add(x.dataset.key));sync();el('#open').focus()};
 el('#open').onclick=openChecklist;
-el('#clear').onclick=()=>{selection.clear();sync();el('#picked input')?.focus()};
+el('#clear').onclick=()=>{selection.clear();selectedRecipes.clear();sync();el('#picked input')?.focus()};
 el('#copy').onclick=async()=>{const o=el('#output');try{await navigator.clipboard.writeText(o.value);el('#msg').textContent='コピーしました'}catch{o.focus();o.select();if(document.execCommand('copy'))el('#msg').textContent='コピーしました';else el('#msg').textContent='選択した文をコピーしてください'}};
 renderSubfilters();update(false);

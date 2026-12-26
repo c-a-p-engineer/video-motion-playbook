@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111719"><meta name="description" content="音ハメ、画角、トランジションを見比べて選ぶ、動画演出の見本帳。">
-<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css?v=20261226-prompt">
-<script defer src="app.js?v=20261226-prompt"></script>
+<title>動画演出の見本帳</title><link rel="stylesheet" href="style.css?v=20261226-recipes">
+<script defer src="app.js?v=20261226-recipes"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a href="./" class="brand"><i>▶</i> 動画演出の見本帳</a><a class="repo" href="https://github.com/c-a-p-engineer/video-motion-playbook">GitHub ↗</a> <a href="https://github.com/c-a-p-engineer/video-motion-playbook/blob/master/PRODUCTION-GUIDE.md">制作ガイド ↗</a></div></header>
 <main class="wrap">
   <section class="intro"><p class="kicker">MOTION PLAYBOOK</p><h1>動画演出の見本帳</h1><p>短い動画で技法の違いを確認。気に入った演出を選ぶと、作り方と完成イメージをコピーできます。</p></section>
+  <details class="recipe-panel" id="recipe-panel">
+    <summary>用途から選ぶ：おすすめの組み合わせ</summary>
+    <p class="recipe-intro">作りたい場面に近いセットを選んで、見本を確認。追加したあとも不要な技法は外せます。</p>
+    <div class="recipe-grid" id="recipe-list"></div>
+  </details>
   <section aria-label="サンプル一覧">
     <div class="toolbar">
       <label class="query"><span aria-hidden="true">⌕</span><input type="search" id="query" placeholder="技法名・英語名・使い方で検索" aria-label="技法名・英語名・使い方で検索"></label>
@@ -20,6 +25,7 @@
     <div class="facet tagfacet"><h2>使う目的</h2><nav id="tagfilters" aria-label="使う目的"></nav></div>
     <p class="filter-help">種類と目的は掛け合わせ。各欄では複数選べます。</p>
     <p class="legacy-note" id="legacy-note" hidden>旧リンクの絞り込みを再現中。<button id="clear-legacy" type="button">この条件を外す</button></p>
+    <div class="legacy-note" id="recipe-note" hidden><span id="recipe-label"></span> <button id="clear-recipe" type="button">セットの絞り込みを外す</button></div>
     <div class="info"><p id="count" aria-live="polite"></p><button type="button" id="add-visible" disabled>表示中を追加</button></div>
     <div id="cards" class="cards"></div><p id="empty" hidden>一致する見本がありません。</p></section>
 </main>
