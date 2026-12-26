@@ -175,18 +175,47 @@ const commonNames={"TR-01":"ビートカット","TR-03":"水平ワイプ","TR-05
 const aliases={"TR-01":"Beat Cut","TR-03":"Horizontal Wipe","TR-05":"Occlusion Transition","TR-07":"Push Transition","TR-08":"Dip to Black","TR-09":"Zoom Transition","CAM-01":"Push-in","CAM-02":"Pullback","CAM-03":"Angle Change","CAM-04":"Motion Parallax","CAM-05":"Overhead Shot","CAM-06":"Lead Room","TEXT-01":"Pop-in","TEXT-03":"Animated Underline","TEXT-04":"Color Coding","TEXT-05":"Mask Reveal","TEXT-07":"Animated Tracking","TEXT-08":"Typographic Hierarchy","TEXT-12":"Text Stroke","FX-01":"Count-up","FX-02":"Spotlight Effect","FX-03":"Animated Arrow","FX-04":"Bar Chart","FX-05":"Exploded View","FX-06":"Box Highlight","FX-08":"Callout","SND-01":"Beat Sync","SND-03":"Music Dropout","SND-08":"Frequency Masking","COL-01":"Value Contrast","COL-02":"Warm–Cool Contrast","COL-03":"Luminance Contrast","TIM-01":"Dramatic Pause","TIM-02":"Hold","TIM-03":"Pacing","DOC-01":"Progressive Disclosure","DOC-02":"Shared Scale","DOC-03":"Screen Zoom","MAT-01":"Roughness and Metallic","MAT-02":"Transparency and Opacity","MAT-03":"Normal Shading","WIR-01":"Wireframe Overlay","WIR-02":"X-Ray","WIR-03":"Polygon Density","ACT-01":"Character Blocking","ACT-02":"Contact Lock","ACT-03":"Acting Timing","TR-02":"Match Cut","TR-04":"Dissolve","TR-06":"J-cut","TR-10":"Focus Transition","TR-11":"Whip Pan","TR-12":"Clock Wipe","CAM-07":"Extreme Long Shot (ELS)","CAM-08":"Long Shot (LS)","CAM-09":"Medium Shot (MS)","CAM-10":"Close-up (CU)","CAM-11":"Extreme Close-up (ECU)","CAM-12":"Low Angle","CAM-13":"High Angle","CAM-14":"Dutch Angle","CAM-15":"Tilt Up","TR-13":"Hard cut","TR-14":"Iris in / Circle open","TR-15":"Dip to white","TR-16":"Split wipe","TR-17":"Luminance wipe / Luma matte transition","TR-18":"Cut on action / Match on action","TR-19":"Jump cut","TR-20":"Diagonal wipe","COL-04":"Key Light","COL-05":"Fill Light","COL-06":"Rim Light","COL-07":"High-key Lighting","COL-08":"Low-key Lighting","MAT-04":"Roughness","MAT-05":"Metallic","MAT-06":"Bump Mapping","MAT-07":"Displacement","MAT-08":"Emission","MAT-09":"Clearcoat / Coat","MAT-10":"Anisotropic Reflection","TIM-04":"Stepped animation","WIR-04":"Wireframe-to-solid reveal","WIR-05":"Topology visualization","FX-09":"Alpha Matte","FX-10":"Chroma Key","FX-11":"Screen Blend","FX-12":"Motion Tracking","CAM-16":"Pan","CAM-17":"Dolly Zoom","CAM-18":"Medium Close-up (MCU)","CAM-19":"Rack Focus","TR-21":"Page Turn","TR-22":"Pixelate Transition","TR-23":"Film Burn Transition","TR-24":"Split-Screen Transition","TEXT-13":"Type-on","TEXT-14":"Stagger","TEXT-15":"Lower Third","TEXT-16":"Glitch Text","COL-09":"Three-point Lighting","COL-10":"Bounce Light","COL-11":"Hard Light / Soft Light","ACT-04":"Anticipation","ACT-05":"Squash and Stretch","ACT-06":"Follow-through","ACT-07":"Arcs","ACT-08":"Slow In and Slow Out","ACT-09":"Secondary Action","ACT-10":"Exaggeration","CAM-20":"Over-the-Shoulder Shot (OTS)","CAM-21":"Point-of-View Shot (POV)","CAM-22":"Tracking Shot","CAM-23":"Arc Shot","DOC-04":"Small Multiples","DOC-05":"Swimlane Diagram","DOC-06":"Sankey Diagram","DOC-07":"Bump Chart","MAT-11":"Subsurface Scattering","MAT-12":"Refraction","MAT-13":"Fresnel Effect","MAT-14":"Toon Shading","SND-09":"Room Tone","SND-10":"Audio Crossfade","SND-11":"Band-pass Filter","SND-12":"Reverb","TR-25":"Cross-cutting","TR-26":"Insert Shot","TR-27":"Cutaway","TR-28":"Smash Cut","CAM-24":"Punch-in","CAM-25":"Snap Zoom","FX-13":"Camera Shake","FX-14":"Speed Lines","FX-15":"Impact Frame","FX-16":"Shockwave","TIM-09":"Accent Timing","SND-13":"Layered Impact Sound Effects","SND-14":"Noise Riser","SND-15":"Downlifter","TIM-05":"Speed Ramp","TIM-06":"Freeze Frame","TIM-07":"Hit Stop","TIM-08":"Smear Frame","ACT-11":"Replacement Animation","ACT-12":"Puppet Animation","CAM-26":"Tilt-shift effect","CAM-27":"Depth of Field","CAM-28":"Focal Length and Perspective","FX-17":"Film Grain","FX-18":"Halation","FX-19":"Contact Shadow","MAT-15":"Diorama Look","MAT-16":"Clay Look","MAT-17":"Papercraft Look","MAT-18":"Flocking"};
 const nameFor=(id,fallback)=>commonNames[id]||fallback;
 const groups={"ACT":{"演技・ブロッキング":["ACT-01","ACT-02","ACT-03","ACT-09","ACT-10"],"動きの原則":["ACT-04","ACT-05","ACT-06","ACT-07","ACT-08"],"コマ撮り技法":["ACT-11","ACT-12"]},"WIR":{"トポロジー":["WIR-01","WIR-02","WIR-03"],"表示モード":["WIR-04"],"構造の可視化":["WIR-05"]},"TIM":{"編集のテンポ":["TIM-01","TIM-02","TIM-03"],"時間の刻み":["TIM-04"],"テンポ・間":["TIM-09"],"緩急":["TIM-05"],"画面の保持":["TIM-06"],"衝突の強調":["TIM-07"],"高速動作の描写":["TIM-08"]},"MAT":{"素材パラメーター":["MAT-01","MAT-02"],"表面の凹凸":["MAT-03"],"反射と光":["MAT-04","MAT-05","MAT-08","MAT-09","MAT-10","MAT-13"],"凹凸と形状":["MAT-06","MAT-07"],"透過と散乱":["MAT-11","MAT-12"],"陰影と表現":["MAT-14"],"素材表現":["MAT-15","MAT-16","MAT-17","MAT-18"]},"COL":{"コントラスト":["COL-01","COL-02","COL-03"],"ライティング":["COL-04","COL-05","COL-06","COL-07","COL-08","COL-09","COL-10","COL-11"]},"TR":{"カット編集":["TR-01","TR-02","TR-13","TR-18","TR-19","TR-25","TR-26","TR-27","TR-28"],"ワイプ・マスク":["TR-03","TR-05","TR-12","TR-14","TR-16","TR-17","TR-20","TR-21"],"フェード・重ね方":["TR-04","TR-08","TR-15","TR-22","TR-23"],"画面の移動":["TR-07","TR-09","TR-10","TR-11","TR-24"],"音声でつなぐ":["TR-06"]},"CAM":{"カメラワーク":["CAM-01","CAM-02","CAM-04","CAM-15","CAM-16","CAM-17","CAM-19","CAM-22","CAM-23","CAM-24","CAM-25","CAM-27","CAM-28"],"撮影アングル":["CAM-03","CAM-05","CAM-12","CAM-13","CAM-14","CAM-21","CAM-26"],"構図":["CAM-06","CAM-20"],"ショットサイズ":["CAM-07","CAM-08","CAM-09","CAM-10","CAM-11","CAM-18"]},"TEXT":{"出し方と動き":["TEXT-01","TEXT-02","TEXT-05","TEXT-07","TEXT-08","TEXT-10","TEXT-11","TEXT-12","TEXT-13","TEXT-14","TEXT-16"],"読ませ方と強調":["TEXT-03","TEXT-04","TEXT-06","TEXT-09","TEXT-15"]},"FX":{"要点に注目":["FX-01","FX-02","FX-06","FX-07","FX-08"],"流れと比較":["FX-03","FX-04","FX-05"],"合成":["FX-09","FX-10","FX-11","FX-12"],"勢いと強調":["FX-13","FX-14","FX-15","FX-16"],"画づくり":["FX-17","FX-18","FX-19"]},"SND":{"音と画をつなぐ":["SND-01","SND-04"],"音量と効果音":["SND-02","SND-03","SND-05","SND-06","SND-07","SND-08"],"編集とミックス":["SND-09","SND-10"],"音色と空間":["SND-11","SND-12"],"ショート演出":["SND-13","SND-14","SND-15"]},"DOC":{"説明と比較":["DOC-01","DOC-02","DOC-03"],"比較・推移":["DOC-04","DOC-07"],"工程・フロー":["DOC-05","DOC-06"]}};
-const recent=new Set(["ACT-11","ACT-12","CAM-26","CAM-27","CAM-28","FX-17","FX-18","FX-19","MAT-15","MAT-16","MAT-17","MAT-18"]);
 const punchy=new Set(["CAM-24","CAM-25","FX-13","FX-14","FX-15","FX-16","TIM-09","SND-13","SND-14","SND-15","TIM-05","TIM-06","TIM-07","TIM-08"]);
 const miniature=new Set(["ACT-11","ACT-12","CAM-26","CAM-27","FX-19","MAT-15","MAT-16","MAT-17","MAT-18"]);
 const groupFor=Object.fromEntries(Object.values(groups).flatMap(g=>Object.entries(g).flatMap(([name,ids])=>ids.map(id=>[id,name]))));
 const el=s=>document.querySelector(s), cards=el('#cards'), filters=el('#filters'), selection=new Set();
-let cat='', sub='', activeVideo=null, recentOnly=new URLSearchParams(location.search).get('new')==='1', punchyOnly=new URLSearchParams(location.search).get('short')==='1', miniOnly=new URLSearchParams(location.search).get('mini')==='1';
+// Tag membership is curated by practical use, not by category name.
+const tags=[
+ {id:'short',label:'ショート向け',ids:punchy},
+ {id:'mini',label:'ミニチュア表現',ids:miniature},
+ {id:"explain",label:"解説・図解",ids:new Set(["TR-03","TR-07","TR-21","TR-26","CAM-02","CAM-03","CAM-05","CAM-13","CAM-21","TEXT-02","TEXT-04","TEXT-05","TEXT-06","TEXT-08","TEXT-09","TEXT-12","TEXT-13","TEXT-14","TEXT-15","FX-03","FX-04","FX-05","FX-06","FX-07","FX-08","FX-12","SND-05","SND-06","SND-08","COL-03","TIM-02","TIM-03","TIM-04","TIM-06","DOC-01","DOC-02","DOC-03","DOC-04","DOC-05","DOC-06","DOC-07","WIR-01","WIR-02","WIR-03","WIR-04","WIR-05"])},
+ {id:"focus",label:"視線誘導",ids:new Set(["TR-09","TR-10","TR-14","TR-26","CAM-01","CAM-05","CAM-06","CAM-10","CAM-11","CAM-15","CAM-16","CAM-19","CAM-22","CAM-23","CAM-24","CAM-25","CAM-27","TEXT-03","TEXT-08","TEXT-09","TEXT-14","FX-02","FX-03","FX-06","FX-08","FX-09","FX-12","COL-01","COL-04","COL-06","TIM-02","TIM-06","TIM-09","DOC-01","DOC-03"])},
+ {id:"impact",label:"強調・インパクト",ids:new Set(["TR-01","TR-11","TR-13","TR-15","TR-19","TR-22","TR-23","TR-28","CAM-12","CAM-14","CAM-17","CAM-24","CAM-25","TEXT-01","TEXT-05","TEXT-06","TEXT-07","TEXT-13","TEXT-14","TEXT-16","FX-01","FX-02","FX-11","FX-13","FX-14","FX-15","FX-16","SND-01","SND-02","SND-03","SND-05","SND-07","SND-13","SND-14","SND-15","TIM-01","TIM-05","TIM-06","TIM-07","TIM-08","TIM-09","ACT-04","ACT-05","ACT-10"])},
+ {id:"compare",label:"比較・変化",ids:new Set(["TR-02","TR-03","TR-07","TR-12","TR-16","TR-17","TR-20","TR-24","TR-25","CAM-02","CAM-03","CAM-04","CAM-07","CAM-13","CAM-17","CAM-23","CAM-28","TEXT-04","TEXT-06","FX-01","FX-04","FX-05","FX-10","COL-02","COL-11","TIM-03","TIM-04","TIM-05","DOC-02","DOC-04","DOC-06","DOC-07","MAT-01","MAT-02","MAT-03","MAT-04","MAT-05","MAT-06","MAT-07","MAT-09","MAT-10","MAT-12","MAT-13","MAT-14","WIR-02","WIR-03","WIR-04","WIR-05"])},
+ {id:"mood",label:"雰囲気づくり",ids:new Set(["TR-04","TR-05","TR-06","TR-08","TR-10","TR-15","TR-17","TR-23","CAM-04","CAM-07","CAM-14","CAM-17","CAM-26","CAM-27","CAM-28","TEXT-07","TEXT-10","TEXT-11","TEXT-16","FX-11","FX-17","FX-18","FX-19","SND-03","SND-04","SND-07","SND-09","SND-10","SND-11","SND-12","SND-14","SND-15","COL-02","COL-04","COL-05","COL-06","COL-07","COL-08","COL-09","COL-10","COL-11","TIM-01","TIM-03","MAT-01","MAT-02","MAT-03","MAT-04","MAT-08","MAT-09","MAT-10","MAT-11","MAT-12","MAT-13","MAT-14","MAT-15","MAT-16","MAT-17","MAT-18","ACT-03"])},
+ {id:"story",label:"人物・動き",ids:new Set(["TR-02","TR-05","TR-06","TR-11","TR-18","TR-25","TR-26","TR-27","TR-28","CAM-03","CAM-06","CAM-07","CAM-08","CAM-09","CAM-10","CAM-11","CAM-12","CAM-13","CAM-15","CAM-16","CAM-18","CAM-20","CAM-21","CAM-22","CAM-23","TEXT-15","FX-10","FX-12","FX-13","FX-14","FX-16","SND-02","SND-04","SND-07","SND-09","SND-10","SND-11","TIM-04","TIM-05","TIM-06","TIM-07","TIM-08","ACT-01","ACT-02","ACT-03","ACT-04","ACT-05","ACT-06","ACT-07","ACT-08","ACT-09","ACT-10","ACT-11","ACT-12"])},
+];
+const params=new URLSearchParams(location.search);
+const categorySlugs={TR:'transition',CAM:'camera',TEXT:'type',FX:'effects',SND:'sound',COL:'lighting',TIM:'timing',DOC:'diagram',MAT:'material',WIR:'wireframe',ACT:'acting'};
+const categories=new Set(Object.keys(cats).filter(c=>params.getAll('category').includes(categorySlugs[c])));
+const tagSelection=new Set(tags.filter(t=>params.getAll('tag').includes(t.id)||(['short','mini'].includes(t.id)&&params.get(t.id)==='1')).map(t=>t.id));
+const subgroups=new Set(categories.size===1?params.getAll('sub').filter(n=>groups[[...categories][0]]?.[n]):[]);
+let activeVideo=null, visibleCards=[];
+el('#query').value=params.get('q')||'';
+const toggle=(set,value)=>set.has(value)?set.delete(value):set.add(value);
+function saveFilters(){
+ const url=new URL(location.href);
+ for(const k of ['category','tag','sub','new','short','mini','q'])url.searchParams.delete(k);
+ categories.forEach(c=>url.searchParams.append('category',categorySlugs[c]));
+ tagSelection.forEach(t=>url.searchParams.append('tag',t));
+ subgroups.forEach(n=>url.searchParams.append('sub',n));
+ if(el('#query').value.trim())url.searchParams.set('q',el('#query').value.trim());
+ history.replaceState(null,'',url);
+}
 try{for(const id of JSON.parse(localStorage.getItem('motion-picks-v1')||'[]'))if(rows.some(r=>r[0]===id))selection.add(id)}catch{}
 function sync(){
  const picks=rows.filter(r=>selection.has(r[0]));
  for(const b of cards.querySelectorAll('[data-pick]')){const on=selection.has(b.dataset.pick);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 選択中':'＋ プロンプトに追加';b.closest('.card').classList.toggle('chosen',on)}
  el('#pickcount').textContent=picks.length+'件選択';el('#picknames').textContent=picks.map(r=>nameFor(r[0],r[1])).join('、')||'使いたい演出をカードで選択';
  el('#open').disabled=!picks.length;
+ const addable=visibleCards.filter(x=>!selection.has(x.dataset.key)).length;
+ el('#add-visible').disabled=!addable||!(categories.size||tagSelection.size||el('#query').value.trim());
+ el('#add-visible').textContent=addable?'表示中を追加（'+addable+'件）':'表示中を追加';
  try{localStorage.setItem('motion-picks-v1',JSON.stringify([...selection]))}catch{}
  for(const box of el('#picked').querySelectorAll('input[type="checkbox"]'))box.checked=selection.has(box.value);
  el('#output').value=picks.length?['以下の演出を、動画の内容に合わせて適切に含めてください。',...picks.map(r=>'・'+nameFor(r[0],r[1])+'：'+r[3])].join('\n'):'';
@@ -206,42 +235,72 @@ function openChecklist(){
  sync();el('#sheet').showModal();list.querySelector('input')?.focus();
 }
 function update(animate=true){
- const items=[...cards.children], before=new Map(items.filter(x=>!x.hidden).map(x=>[x,x.getBoundingClientRect()]));
+ const items=[...cards.children], motion=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const before=motion?new Map(visibleCards.map(x=>[x,x.getBoundingClientRect()])):null;
  const tokens=el('#query').value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
- let count=0;
- for(const x of items){const show=(!miniOnly||miniature.has(x.dataset.key))&&(!punchyOnly||punchy.has(x.dataset.key))&&(!recentOnly||recent.has(x.dataset.key))&&(!cat||x.dataset.cat===cat)&&(!sub||x.dataset.group===sub)&&tokens.every(q=>x.dataset.search.includes(q));if(!show&&activeVideo===x.querySelector('video'))activeVideo.pause();x.hidden=!show;if(show)count++}
- el('#empty').hidden=!!count;el('#count').textContent=count+'件の見本';el('#recent').setAttribute('aria-pressed',recentOnly);el('#punchy').setAttribute('aria-pressed',punchyOnly);el('#mini').setAttribute('aria-pressed',miniOnly);el('#mini-note').hidden=!miniOnly;
- for(const b of filters.children)b.setAttribute('aria-pressed',b.dataset.cat===cat);
- for(const b of el('#subfilters').children)b.setAttribute('aria-pressed',b.dataset.group===sub);
- if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- for(const x of items.filter(x=>!x.hidden)){
+ const selectedTags=tags.filter(t=>tagSelection.has(t.id));
+ visibleCards=[];
+ for(const x of items){
+  const show=(!categories.size||categories.has(x.dataset.cat))&&(!subgroups.size||subgroups.has(x.dataset.group))
+   &&(!selectedTags.length||selectedTags.some(t=>t.ids.has(x.dataset.key)))&&tokens.every(q=>x.dataset.search.includes(q));
+  if(!show&&activeVideo===x.querySelector('video'))activeVideo.pause();
+  x.hidden=!show;if(show)visibleCards.push(x);
+ }
+ el('#empty').hidden=!!visibleCards.length;
+ el('#count').textContent=visibleCards.length+'件の見本';
+ el('#reset-filters').disabled=!(categories.size||tagSelection.size||el('#query').value);
+ for(const b of filters.children)b.setAttribute('aria-pressed',b.dataset.cat?categories.has(b.dataset.cat):!categories.size);
+ for(const b of el('#tagfilters').children)b.setAttribute('aria-pressed',tagSelection.has(b.dataset.tag));
+ for(const b of el('#subfilters').children)b.setAttribute('aria-pressed',b.dataset.group?subgroups.has(b.dataset.group):!subgroups.size);
+ sync();
+ if(!motion)return;
+ for(const x of visibleCards){
   x.getAnimations().forEach(a=>a.cancel());const b=before.get(x),a=x.getBoundingClientRect();const dx=b?b.left-a.left:0,dy=b?b.top-a.top:8;
-  x.animate([{transform:'translate('+dx+'px,'+dy+'px)',opacity:b?1:.25},{transform:'translate(0,0)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.3,1)'});
+  if(dx||dy||!b)x.animate([{transform:'translate('+dx+'px,'+dy+'px)',opacity:b?1:.25},{transform:'translate(0,0)',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.75,.3,1)'});
  }
 }
+function changed(){update();saveFilters()}
 function renderSubfilters(){
  const nav=el('#subfilters');nav.replaceChildren();
- const count=rows.filter(x=>x[0].startsWith(cat+'-')).length, pairs=Object.entries(groups[cat]||{});
- nav.hidden=count<6||pairs.length<2;
+ const c=categories.size===1?[...categories][0]:'', pairs=Object.entries(groups[c]||{});
+ nav.hidden=pairs.length<2;
  if(nav.hidden)return;
- nav.style.setProperty('--accent',cats[cat][1]);
+ nav.style.setProperty('--accent',cats[c][1]);
  for(const [name,ids] of [['',null],...pairs]){
-  const b=document.createElement('button');b.type='button';b.dataset.group=name;b.textContent=name?name+' '+ids.length:'このカテゴリすべて '+count;b.onclick=()=>{sub=name;update()};nav.append(b);
+  const b=document.createElement('button');b.type='button';b.dataset.group=name;b.textContent=name?name+' '+ids.length:'小カテゴリすべて';
+  b.onclick=()=>{if(name)toggle(subgroups,name);else subgroups.clear();changed()};nav.append(b);
  }
 }
-for(const c of ['',...Object.keys(cats)]){const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'すべて';if(c)b.style.setProperty('--accent',cats[c][1]);b.onclick=()=>{cat=c;sub='';renderSubfilters();update()};filters.append(b)}
+for(const c of ['',...Object.keys(cats)]){
+ const b=document.createElement('button');b.type='button';b.dataset.cat=c;b.textContent=cats[c]?.[0]||'全カテゴリ';
+ if(c)b.style.setProperty('--accent',cats[c][1]);
+ b.onclick=()=>{if(c)toggle(categories,c);else categories.clear();subgroups.clear();renderSubfilters();changed()};
+ filters.append(b);
+}
+function chooseTag(id){toggle(tagSelection,id);changed()}
+for(const {id,label} of tags){
+ const b=document.createElement('button');b.type='button';b.dataset.tag=id;b.textContent=label;
+ b.onclick=()=>chooseTag(id);el('#tagfilters').append(b);
+}
 const observePoster='IntersectionObserver' in window?new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(!entry.isIntersecting)continue;const v=entry.target;v.poster=v.dataset.poster;observer.unobserve(v)}},{rootMargin:'420px 0px'}):null;
 for(const [id,name,summary,how] of rows){
  const c=id.split('-')[0], x=document.createElement('article');x.className='card';x.dataset.key=id;x.dataset.cat=c;x.dataset.group=groupFor[id]||'';x.dataset.search=[name,nameFor(id,name),aliases[id],summary,how,cats[c][0],x.dataset.group].join(' ').normalize('NFKC').toLowerCase();x.style.setProperty('--accent',cats[c][1]);
- const title=nameFor(id,name);
+ const title=nameFor(id,name), cardTags=tags.filter(t=>t.ids.has(id));
  x.innerHTML='<div class="cardhead"><div class="tagrow"><span class="pill">'+cats[c][0]+'</span>'+(audible.has(id)?'<span aria-label="音声あり">音あり</span>':'')+'</div><h2>'+title+'</h2>'+(aliases[id]?'<div class="term-en" lang="en">'+aliases[id]+'</div>':'')+'</div><video class="preview" controls playsinline preload="none" aria-label="'+title+'の見本"></video><div class="body"><p>'+summary+'</p><details><summary>使い方とタイミング</summary>'+how+'</details><button type="button" data-pick="'+id+'"></button></div>';
  const v=x.querySelector('video');v.src='./'+id+'.mp4?v=20261226-guide';v.dataset.poster='./'+id+'.jpg?v=20261226-guide';if(!observePoster)v.poster=v.dataset.poster;
  v.addEventListener('play',()=>{if(activeVideo&&activeVideo!==v)activeVideo.pause();activeVideo=v});
- x.querySelector('button').onclick=()=>{if(selection.has(id))selection.delete(id);else selection.add(id);sync()};
+ if(cardTags.length){
+  const tagList=document.createElement('div');tagList.className='card-tags';tagList.setAttribute('aria-label','用途タグ');
+  for(const t of cardTags){const tag=document.createElement('span');tag.textContent=t.label;tagList.append(tag)}
+  x.querySelector('.body').prepend(tagList);
+ }
+ x.querySelector('[data-pick]').onclick=()=>{if(selection.has(id))selection.delete(id);else selection.add(id);sync()};
  cards.append(x);observePoster?.observe(v);
 }
-el('#recent').textContent='新着 '+recent.size+'本';el('#recent').onclick=()=>{recentOnly=!recentOnly;if(recentOnly){punchyOnly=false;miniOnly=false}update()};el('#punchy').onclick=()=>{punchyOnly=!punchyOnly;if(punchyOnly){recentOnly=false;miniOnly=false}update()};el('#mini').onclick=()=>{miniOnly=!miniOnly;if(miniOnly){recentOnly=false;punchyOnly=false}update()};el('#query').addEventListener('input',()=>update());
+el('#query').addEventListener('input',changed);
+el('#reset-filters').onclick=()=>{categories.clear();tagSelection.clear();subgroups.clear();el('#query').value='';renderSubfilters();changed()};
+el('#add-visible').onclick=()=>{visibleCards.forEach(x=>selection.add(x.dataset.key));sync();el('#open').focus()};
 el('#open').onclick=openChecklist;
 el('#clear').onclick=()=>{selection.clear();sync();el('#picked input')?.focus()};
 el('#copy').onclick=async()=>{const o=el('#output');try{await navigator.clipboard.writeText(o.value);el('#msg').textContent='コピーしました'}catch{o.focus();o.select();if(document.execCommand('copy'))el('#msg').textContent='コピーしました';else el('#msg').textContent='選択した文をコピーしてください'}};
-if(miniOnly){recentOnly=false;punchyOnly=false}else if(punchyOnly){recentOnly=false}sync();renderSubfilters();update(false);
+renderSubfilters();update(false);
